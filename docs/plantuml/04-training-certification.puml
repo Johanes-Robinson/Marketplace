@@ -1,0 +1,87 @@
+@startuml
+' Training and certification use cases.
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #EAF4FB
+  BorderColor #3B82A0
+}
+
+actor "Seller" as Seller
+actor "Lecturer" as Lecturer
+
+usecase T01 as "Melihat katalog pelatihan"
+usecase T02 as "Melihat detail pelatihan"
+usecase T03 as "Mendaftar pelatihan"
+usecase T04 as "Memvalidasi kelayakan peserta"
+usecase T05 as "Mempelajari materi"
+usecase T06 as "Mengikuti sesi pelatihan"
+usecase T07 as "Melihat progres pelatihan"
+usecase T08 as "Menghitung modul selesai"
+usecase T09 as "Mengunduh sertifikat"
+usecase T10 as "Memverifikasi sertifikat"
+usecase T11 as "Mengelola pelatihan"
+usecase T12 as "Membuat pelatihan"
+usecase T13 as "Mengubah pelatihan"
+usecase T14 as "Mengelola materi"
+usecase T15 as "Mengunggah materi"
+usecase T16 as "Mengelola sesi"
+usecase T17 as "Mengatur jadwal sesi"
+usecase T18 as "Melihat peserta"
+usecase T19 as "Mencatat absensi"
+usecase T20 as "Menutup sesi"
+usecase T21 as "Memvalidasi kelengkapan absensi"
+usecase T22 as "Menilai peserta"
+usecase T23 as "Memberi umpan balik"
+usecase T24 as "Menerbitkan sertifikat"
+usecase T25 as "Memvalidasi progres 100 persen"
+usecase T26 as "Mengunggah sertifikat"
+usecase T27 as "Sinkronisasi status Certified"
+usecase T28 as "Mengaktifkan akses toko"
+usecase T29 as "Menggunakan chat"
+usecase T30 as "Mengirim pesan"
+
+Seller --> T01
+Seller --> T03
+Seller --> T05
+Seller --> T06
+Seller --> T07
+Seller --> T09
+Seller --> T29
+Lecturer --> T11
+Lecturer --> T18
+Lecturer --> T19
+Lecturer --> T20
+Lecturer --> T22
+Lecturer --> T23
+Lecturer --> T24
+Lecturer --> T29
+
+T03 ..> T02 : <<include>>
+T03 ..> T04 : <<include>>
+T05 ..> T06 : <<extend>>
+T07 ..> T08 : <<include>>
+T09 ..> T10 : <<include>>
+T11 ..> T12 : <<include>>
+T11 ..> T13 : <<include>>
+T11 ..> T14 : <<include>>
+T11 ..> T16 : <<include>>
+T11 ..> T18 : <<include>>
+T12 ..> T15 : <<include>>
+T13 ..> T15 : <<include>>
+T16 ..> T17 : <<include>>
+T19 ..> T18 : <<include>>
+T20 ..> T21 : <<include>>
+T20 ..> T27 : <<include>>
+T22 ..> T18 : <<extend>>
+T23 ..> T22 : <<extend>>
+T24 ..> T25 : <<include>>
+T24 ..> T26 : <<include>>
+T26 ..> T24 : <<extend>>
+T27 ..> T08 : <<include>>
+T27 ..> T28 : <<include>>
+T29 ..> T30 : <<include>>
+
+@enduml

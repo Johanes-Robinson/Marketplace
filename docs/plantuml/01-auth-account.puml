@@ -1,0 +1,86 @@
+@startuml
+' Account, authentication, profile, and notification use cases.
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #EAF4FB
+  BorderColor #3B82A0
+}
+
+actor "Visitor" as Visitor
+actor "Buyer" as Buyer
+actor "Seller" as Seller
+actor "Lecturer" as Lecturer
+
+usecase A01 as "Mendaftar akun"
+usecase A02 as "Memilih peran akun"
+usecase A03 as "Mendaftar sebagai Buyer"
+usecase A04 as "Mendaftar sebagai Seller"
+usecase A05 as "Mendaftar sebagai Lecturer"
+usecase A06 as "Memvalidasi data Lecturer"
+usecase A07 as "Mengirim verifikasi email"
+usecase A08 as "Memverifikasi email"
+usecase A09 as "Masuk ke aplikasi"
+usecase A10 as "Memvalidasi kredensial"
+usecase A11 as "Keluar dari aplikasi"
+usecase A12 as "Meminta reset kata sandi"
+usecase A13 as "Mengirim tautan reset"
+usecase A14 as "Membuat kata sandi baru"
+usecase A15 as "Mengonfirmasi kata sandi"
+usecase A16 as "Mengubah kata sandi"
+usecase A17 as "Mengelola profil"
+usecase A18 as "Mengunggah foto profil"
+usecase A19 as "Mengelola profil Buyer"
+usecase A20 as "Mengelola profil Seller"
+usecase A21 as "Mengelola profil Lecturer"
+usecase A22 as "Menghapus akun"
+usecase A23 as "Mengelola notifikasi"
+usecase A24 as "Melihat dashboard"
+
+Visitor --> A01
+Visitor --> A08
+Visitor --> A09
+Visitor --> A12
+Buyer --> A09
+Buyer --> A11
+Buyer --> A16
+Buyer --> A17
+Buyer --> A22
+Buyer --> A23
+Buyer --> A24
+Seller --> A09
+Seller --> A11
+Seller --> A16
+Seller --> A17
+Seller --> A22
+Seller --> A23
+Seller --> A24
+Lecturer --> A09
+Lecturer --> A11
+Lecturer --> A16
+Lecturer --> A17
+Lecturer --> A22
+Lecturer --> A23
+Lecturer --> A24
+
+A01 ..> A02 : <<include>>
+A01 ..> A07 : <<include>>
+A03 ..> A01 : <<extend>>
+A04 ..> A01 : <<extend>>
+A05 ..> A01 : <<extend>>
+A05 ..> A06 : <<include>>
+A08 ..> A01 : <<extend>>
+A09 ..> A10 : <<include>>
+A12 ..> A13 : <<include>>
+A12 ..> A14 : <<include>>
+A16 ..> A15 : <<include>>
+A17 ..> A18 : <<include>>
+A19 ..> A17 : <<extend>>
+A20 ..> A17 : <<extend>>
+A21 ..> A17 : <<extend>>
+A22 ..> A15 : <<include>>
+A24 ..> A23 : <<include>>
+
+@enduml

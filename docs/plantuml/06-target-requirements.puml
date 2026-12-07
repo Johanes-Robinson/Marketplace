@@ -1,0 +1,147 @@
+@startuml
+' Complete marketplace and training use cases for four actors.
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #EAF4FB
+  BorderColor #3B82A0
+}
+
+actor "Visitor" as Visitor
+actor "Buyer" as Buyer
+actor "Seller" as Seller
+actor "Lecturer" as Lecturer
+
+usecase R01 as "Mendaftar akun"
+usecase R02 as "Memverifikasi email"
+usecase R03 as "Masuk ke aplikasi"
+usecase R04 as "Memvalidasi kredensial"
+usecase R05 as "Mengelola profil dan alamat"
+usecase R06 as "Menyimpan alamat pengiriman"
+usecase R07 as "Mengelola notifikasi"
+usecase R08 as "Melihat katalog publik"
+usecase R09 as "Mencari, memfilter, dan mengurutkan produk"
+usecase R10 as "Melihat detail produk dan toko"
+usecase R11 as "Mengelola keranjang multi-toko"
+usecase R12 as "Checkout multi-seller"
+usecase R13 as "Memvalidasi dan mengunci stok"
+usecase R14 as "Menyimpan snapshot pesanan"
+usecase R15 as "Membayar dengan QRIS"
+usecase R16 as "Mengunggah bukti pembayaran"
+usecase R17 as "Memverifikasi pembayaran"
+usecase R18 as "Mencatat ledger pembayaran"
+usecase R19 as "Melihat riwayat pesanan"
+usecase R20 as "Memproses pesanan"
+usecase R21 as "Mengirim pesan"
+usecase R22 as "Membatalkan pesanan"
+usecase R23 as "Mengajukan refund"
+usecase R24 as "Memberi rating dan ulasan"
+usecase R25 as "Menggunakan chat"
+usecase R26 as "Mengirim pesan chat"
+usecase R27 as "Mengelola program pelatihan"
+usecase R28 as "Mengelola modul dan materi"
+usecase R29 as "Mengelola sesi pelatihan"
+usecase R30 as "Mendaftar pelatihan"
+usecase R31 as "Mencatat absensi"
+usecase R32 as "Mengelola tugas dan evaluasi"
+usecase R33 as "Menghitung progres pelatihan"
+usecase R34 as "Memberi umpan balik"
+usecase R35 as "Menerbitkan sertifikat"
+usecase R36 as "Memverifikasi sertifikat"
+usecase R37 as "Mengaktifkan akses toko"
+usecase R38 as "Mengelola toko dan produk"
+usecase R39 as "Mengelola varian dan SKU"
+usecase R40 as "Memproses pemenuhan pesanan"
+usecase R41 as "Mengelola target dan pengingat"
+usecase R42 as "Mengelola ruang diskusi"
+usecase R43 as "Melihat dashboard dan analitik"
+
+Visitor --> R01
+Visitor --> R02
+Visitor --> R03
+Visitor --> R08
+Visitor --> R09
+Visitor --> R10
+Buyer --> R03
+Buyer --> R05
+Buyer --> R07
+Buyer --> R08
+Buyer --> R09
+Buyer --> R10
+Buyer --> R11
+Buyer --> R12
+Buyer --> R15
+Buyer --> R16
+Buyer --> R19
+Buyer --> R22
+Buyer --> R23
+Buyer --> R24
+Buyer --> R25
+Seller --> R03
+Seller --> R05
+Seller --> R07
+Seller --> R17
+Seller --> R19
+Seller --> R20
+Seller --> R25
+Seller --> R30
+Seller --> R33
+Seller --> R37
+Seller --> R38
+Seller --> R39
+Seller --> R40
+Seller --> R41
+Seller --> R42
+Seller --> R43
+Lecturer --> R03
+Lecturer --> R05
+Lecturer --> R07
+Lecturer --> R25
+Lecturer --> R27
+Lecturer --> R28
+Lecturer --> R29
+Lecturer --> R31
+Lecturer --> R32
+Lecturer --> R33
+Lecturer --> R34
+Lecturer --> R35
+Lecturer --> R36
+
+R01 ..> R02 : <<include>>
+R03 ..> R04 : <<include>>
+R05 ..> R06 : <<extend>>
+R09 ..> R08 : <<extend>>
+R10 ..> R08 : <<include>>
+R11 ..> R10 : <<include>>
+R12 ..> R11 : <<include>>
+R12 ..> R13 : <<include>>
+R12 ..> R14 : <<include>>
+R15 ..> R16 : <<include>>
+R17 ..> R18 : <<include>>
+R19 ..> R20 : <<include>>
+R21 ..> R19 : <<include>>
+R22 ..> R19 : <<extend>>
+R23 ..> R19 : <<extend>>
+R24 ..> R19 : <<extend>>
+R25 ..> R26 : <<include>>
+R27 ..> R28 : <<include>>
+R27 ..> R29 : <<include>>
+R30 ..> R27 : <<include>>
+R31 ..> R29 : <<include>>
+R33 ..> R28 : <<include>>
+R33 ..> R31 : <<include>>
+R33 ..> R32 : <<include>>
+R34 ..> R32 : <<extend>>
+R35 ..> R33 : <<include>>
+R36 ..> R35 : <<include>>
+R37 ..> R33 : <<include>>
+R38 ..> R39 : <<include>>
+R40 ..> R17 : <<include>>
+R41 ..> R43 : <<include>>
+R42 ..> R25 : <<include>>
+R43 ..> R33 : <<include>>
+R43 ..> R19 : <<include>>
+
+@enduml

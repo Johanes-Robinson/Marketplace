@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin
+    id="com.binusianmarket.plantumlimport"
+    name="Binusian Market PlantUML Use Case Importer"
+    description="Creates editable Visual Paradigm use case diagrams from the project's PlantUML files."
+    provider="Binusian Market"
+    class="com.binusianmarket.plantumlimport.UseCaseImporterPlugin">
+  <runtime>
+    <library path="lib/binusian-market-usecase-importer.jar" relativePath="true"/>
+  </runtime>
+</plugin>

@@ -1,0 +1,80 @@
+@startuml
+' Buyer marketplace use cases.
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #EAF4FB
+  BorderColor #3B82A0
+}
+
+actor "Visitor" as Visitor
+actor "Buyer" as Buyer
+
+usecase B01 as "Melihat katalog produk"
+usecase B02 as "Mencari produk"
+usecase B03 as "Memfilter produk berdasarkan kategori"
+usecase B04 as "Melihat detail produk"
+usecase B05 as "Melihat halaman toko"
+usecase B06 as "Mengelola keranjang"
+usecase B07 as "Menambah produk ke keranjang"
+usecase B08 as "Mengubah jumlah item"
+usecase B09 as "Menghapus item keranjang"
+usecase B10 as "Checkout multi-seller"
+usecase B11 as "Melihat ringkasan checkout"
+usecase B12 as "Memvalidasi stok"
+usecase B13 as "Membuat pesanan"
+usecase B14 as "Mengosongkan keranjang"
+usecase B15 as "Membayar pesanan"
+usecase B16 as "Menampilkan QRIS"
+usecase B17 as "Mengunggah bukti pembayaran"
+usecase B18 as "Memantau status pembayaran"
+usecase B19 as "Melihat bukti pembayaran"
+usecase B20 as "Mengelola pesanan"
+usecase B21 as "Melihat riwayat pesanan"
+usecase B22 as "Membatalkan pesanan"
+usecase B23 as "Mengajukan refund"
+usecase B24 as "Memberi rating dan ulasan"
+usecase B25 as "Menggunakan chat dengan Seller"
+usecase B26 as "Mengirim pesan"
+usecase B27 as "Mengelola profil Buyer"
+usecase B28 as "Menerima notifikasi"
+
+Visitor --> B01
+Visitor --> B02
+Visitor --> B04
+Buyer --> B01
+Buyer --> B02
+Buyer --> B03
+Buyer --> B04
+Buyer --> B05
+Buyer --> B06
+Buyer --> B10
+Buyer --> B15
+Buyer --> B18
+Buyer --> B20
+Buyer --> B25
+Buyer --> B27
+Buyer --> B28
+
+B02 ..> B03 : <<extend>>
+B04 ..> B02 : <<include>>
+B05 ..> B04 : <<include>>
+B06 ..> B07 : <<include>>
+B06 ..> B08 : <<include>>
+B06 ..> B09 : <<include>>
+B10 ..> B11 : <<include>>
+B10 ..> B12 : <<include>>
+B10 ..> B13 : <<include>>
+B10 ..> B14 : <<include>>
+B15 ..> B16 : <<include>>
+B15 ..> B17 : <<include>>
+B18 ..> B19 : <<include>>
+B20 ..> B21 : <<include>>
+B22 ..> B13 : <<extend>>
+B23 ..> B13 : <<extend>>
+B24 ..> B13 : <<extend>>
+B25 ..> B26 : <<include>>
+
+@enduml

@@ -1,0 +1,84 @@
+@startuml
+' Seller store and order use cases.
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #EAF4FB
+  BorderColor #3B82A0
+}
+
+actor "Seller" as Seller
+
+usecase S01 as "Menyelesaikan pelatihan"
+usecase S02 as "Memverifikasi status Certified"
+usecase S03 as "Membuka toko"
+usecase S04 as "Mengelola profil toko"
+usecase S05 as "Mengunggah QRIS toko"
+usecase S06 as "Mengelola produk"
+usecase S07 as "Menambah produk"
+usecase S08 as "Mengubah produk"
+usecase S09 as "Mengunggah gambar produk"
+usecase S10 as "Memperbarui harga dan stok"
+usecase S11 as "Mengelola pesanan"
+usecase S12 as "Melihat pesanan"
+usecase S13 as "Memproses pesanan"
+usecase S14 as "Mengubah status pesanan"
+usecase S15 as "Mengirim pesanan"
+usecase S16 as "Mengelola pembayaran"
+usecase S17 as "Melihat bukti pembayaran"
+usecase S18 as "Meninjau pembayaran"
+usecase S19 as "Menyetujui pembayaran"
+usecase S20 as "Menolak pembayaran"
+usecase S21 as "Melihat dashboard penjualan"
+usecase S22 as "Mengelola target harian"
+usecase S23 as "Melihat progres target"
+usecase S24 as "Menggunakan ruang diskusi UMKM"
+usecase S25 as "Membuat ruang diskusi"
+usecase S26 as "Bergabung ke ruang diskusi"
+usecase S27 as "Mengirim pesan diskusi"
+usecase S28 as "Keluar dari ruang diskusi"
+usecase S29 as "Menghapus ruang diskusi"
+usecase S30 as "Menggunakan chat"
+usecase S31 as "Mengirim pesan"
+
+Seller --> S01
+Seller --> S03
+Seller --> S04
+Seller --> S06
+Seller --> S11
+Seller --> S16
+Seller --> S21
+Seller --> S22
+Seller --> S24
+Seller --> S30
+
+S03 ..> S02 : <<include>>
+S02 ..> S01 : <<include>>
+S04 ..> S05 : <<include>>
+S06 ..> S07 : <<include>>
+S06 ..> S08 : <<include>>
+S07 ..> S09 : <<include>>
+S07 ..> S10 : <<include>>
+S08 ..> S09 : <<include>>
+S08 ..> S10 : <<include>>
+S11 ..> S12 : <<include>>
+S11 ..> S13 : <<include>>
+S13 ..> S14 : <<include>>
+S15 ..> S13 : <<extend>>
+S16 ..> S17 : <<include>>
+S16 ..> S18 : <<include>>
+S19 ..> S18 : <<extend>>
+S20 ..> S18 : <<extend>>
+S21 ..> S23 : <<include>>
+S22 ..> S23 : <<include>>
+S24 ..> S25 : <<include>>
+S24 ..> S26 : <<include>>
+S24 ..> S27 : <<include>>
+S25 ..> S26 : <<include>>
+S28 ..> S24 : <<extend>>
+S29 ..> S24 : <<extend>>
+S30 ..> S31 : <<include>>
+
+@enduml

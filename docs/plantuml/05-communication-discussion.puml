@@ -1,0 +1,68 @@
+@startuml
+' Chat, discussion, and notification use cases.
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #EAF4FB
+  BorderColor #3B82A0
+}
+
+actor "Buyer" as Buyer
+actor "Seller" as Seller
+actor "Lecturer" as Lecturer
+
+usecase C01 as "Melihat inbox chat"
+usecase C02 as "Memulai chat Buyer-Seller"
+usecase C03 as "Memulai chat Seller-Lecturer"
+usecase C04 as "Melihat riwayat pesan"
+usecase C05 as "Mengirim pesan personal"
+usecase C06 as "Menyimpan pesan"
+usecase C07 as "Menerima pesan real-time"
+usecase C08 as "Menandai pesan terbaca"
+usecase C09 as "Mengambil pesan baru"
+usecase C10 as "Mengelola ruang diskusi UMKM"
+usecase C11 as "Membuat ruang diskusi"
+usecase C12 as "Mencari dan memfilter ruang"
+usecase C13 as "Bergabung ke ruang diskusi"
+usecase C14 as "Melihat anggota ruang"
+usecase C15 as "Mengirim pesan diskusi"
+usecase C16 as "Menandai diskusi terbaca"
+usecase C17 as "Keluar dari ruang diskusi"
+usecase C18 as "Menghapus ruang diskusi"
+usecase C19 as "Melihat notifikasi"
+usecase C20 as "Menandai notifikasi terbaca"
+usecase C21 as "Mengirim notifikasi"
+
+Buyer --> C01
+Buyer --> C02
+Buyer --> C19
+Seller --> C01
+Seller --> C02
+Seller --> C03
+Seller --> C10
+Seller --> C19
+Lecturer --> C01
+Lecturer --> C03
+Lecturer --> C19
+
+C01 ..> C04 : <<include>>
+C02 ..> C04 : <<include>>
+C03 ..> C04 : <<include>>
+C05 ..> C06 : <<include>>
+C05 ..> C21 : <<include>>
+C07 ..> C08 : <<include>>
+C09 ..> C08 : <<include>>
+C10 ..> C11 : <<include>>
+C10 ..> C12 : <<include>>
+C10 ..> C13 : <<include>>
+C11 ..> C13 : <<include>>
+C13 ..> C14 : <<include>>
+C13 ..> C16 : <<include>>
+C15 ..> C21 : <<include>>
+C17 ..> C10 : <<extend>>
+C18 ..> C10 : <<extend>>
+C19 ..> C20 : <<extend>>
+
+@enduml

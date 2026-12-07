@@ -1,0 +1,110 @@
+@startuml
+' Use case overview - four actors only.
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam actorStyle awesome
+skinparam usecase {
+  BackgroundColor #EAF4FB
+  BorderColor #3B82A0
+}
+
+actor "Visitor" as Visitor
+actor "Buyer" as Buyer
+actor "Seller" as Seller
+actor "Lecturer" as Lecturer
+
+usecase O01 as "Melihat katalog produk"
+usecase O02 as "Mendaftar akun"
+usecase O03 as "Memilih peran akun"
+usecase O04 as "Memverifikasi email"
+usecase O05 as "Masuk ke aplikasi"
+usecase O06 as "Memvalidasi kredensial"
+usecase O07 as "Mengelola profil"
+usecase O08 as "Mengelola notifikasi"
+usecase O09 as "Mencari dan memfilter produk"
+usecase O10 as "Melihat detail produk"
+usecase O11 as "Mengelola keranjang"
+usecase O12 as "Checkout multi-seller"
+usecase O13 as "Memvalidasi stok"
+usecase O14 as "Membuat pesanan"
+usecase O15 as "Membayar pesanan"
+usecase O16 as "Mengunggah bukti pembayaran"
+usecase O17 as "Memantau status pembayaran"
+usecase O18 as "Mengelola pesanan"
+usecase O19 as "Menggunakan chat"
+usecase O20 as "Mengirim pesan"
+usecase O21 as "Menyelesaikan pelatihan"
+usecase O22 as "Memverifikasi status Certified"
+usecase O23 as "Membuka toko"
+usecase O24 as "Mengelola produk"
+usecase O25 as "Mengunggah gambar produk"
+usecase O26 as "Memproses pesanan"
+usecase O27 as "Meninjau bukti pembayaran"
+usecase O28 as "Menyetujui pembayaran"
+usecase O29 as "Menolak pembayaran"
+usecase O30 as "Mengelola target harian"
+usecase O31 as "Menggunakan ruang diskusi UMKM"
+usecase O32 as "Mengelola pelatihan"
+usecase O33 as "Mencatat absensi"
+usecase O34 as "Menutup sesi pelatihan"
+usecase O35 as "Menerbitkan sertifikat"
+
+Visitor --> O01
+Visitor --> O02
+Visitor --> O04
+Visitor --> O05
+Buyer --> O05
+Buyer --> O07
+Buyer --> O08
+Buyer --> O09
+Buyer --> O10
+Buyer --> O11
+Buyer --> O12
+Buyer --> O15
+Buyer --> O17
+Buyer --> O18
+Buyer --> O19
+Seller --> O05
+Seller --> O07
+Seller --> O08
+Seller --> O19
+Seller --> O21
+Seller --> O23
+Seller --> O24
+Seller --> O26
+Seller --> O27
+Seller --> O30
+Seller --> O31
+Lecturer --> O05
+Lecturer --> O07
+Lecturer --> O08
+Lecturer --> O19
+Lecturer --> O32
+Lecturer --> O33
+Lecturer --> O34
+Lecturer --> O35
+
+O02 ..> O03 : <<include>>
+O02 ..> O04 : <<include>>
+O05 ..> O06 : <<include>>
+O11 ..> O10 : <<include>>
+O12 ..> O13 : <<include>>
+O12 ..> O14 : <<include>>
+O12 ..> O11 : <<include>>
+O15 ..> O16 : <<include>>
+O17 ..> O16 : <<include>>
+O18 ..> O17 : <<include>>
+O19 ..> O20 : <<include>>
+O23 ..> O22 : <<include>>
+O22 ..> O21 : <<include>>
+O24 ..> O25 : <<include>>
+O26 ..> O18 : <<include>>
+O27 ..> O15 : <<include>>
+O28 ..> O27 : <<extend>>
+O29 ..> O27 : <<extend>>
+O34 ..> O33 : <<include>>
+O34 ..> O22 : <<include>>
+O35 ..> O21 : <<include>>
+
+@enduml
