@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin
+    id="com.binusianmarket.activityimport"
+    name="Binusian Market Activity Diagram Importer"
+    description="Creates an editable Visual Paradigm activity diagram for the marketplace purchase flow."
+    provider="Binusian Market"
+    class="com.binusianmarket.activityimport.ActivityDiagramPlugin">
+  <runtime>
+    <library path="lib/activity-diagram-importer.jar" relativePath="true"/>
+  </runtime>
+</plugin>

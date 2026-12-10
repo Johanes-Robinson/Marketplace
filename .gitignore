@@ -32,6 +32,8 @@ __pycache__/
 /storage/pail
 /vendor
 /$null
+docs/visual-paradigm/*.vpp.bak_*
+scripts/visual-paradigm-plugin/classes/com/binusianmarket/activityimport/
 _ide_helper.php
 Homestead.json
 Homestead.yaml
