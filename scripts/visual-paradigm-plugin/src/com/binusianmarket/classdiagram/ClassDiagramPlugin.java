@@ -77,7 +77,10 @@ public class ClassDiagramPlugin implements VPPlugin, VPPluginCommandLineSupport 
         IPackage modelRoot = factory.createPackage();
         modelRoot.setName("Binusian Market - Application Class Diagrams");
 
-        createApplicationDiagram(modelRoot);
+        createApplicationArchitectureDiagram(modelRoot);
+        createAuthClassDiagram(modelRoot);
+        createMarketplaceClassDiagram(modelRoot);
+        createTrainingCommunicationClassDiagram(modelRoot);
         createDomainDiagram(modelRoot);
 
         File parent = outputFile.getParentFile();
@@ -92,7 +95,7 @@ public class ClassDiagramPlugin implements VPPlugin, VPPluginCommandLineSupport 
         System.out.println("Saved class diagrams: " + outputFile.getAbsolutePath());
     }
 
-    private static void createApplicationDiagram(IPackage modelRoot) {
+    private static void createApplicationArchitectureDiagram(IPackage modelRoot) {
         DiagramManager diagramManager = ApplicationManager.instance().getDiagramManager();
         IDiagramUIModel diagram =
             diagramManager.createDiagram(DiagramManager.DIAGRAM_TYPE_CLASS_DIAGRAM);
@@ -162,11 +165,11 @@ public class ClassDiagramPlugin implements VPPlugin, VPPluginCommandLineSupport 
             "show()"
         );
         IClass profile = canvas.methodClass(
-            "ProfileController", 1_160, 190, controllerColor, "Controller",
+            "App\\Http\\Controllers\\ProfileController", 1_160, 190, controllerColor, "Controller",
             "edit()", "update()", "destroy()"
         );
         IClass customerPage = canvas.methodClass(
-            "Customer_DashboardController", 1_160, 320, controllerColor, "Page Controller"
+            "App\\Http\\Controllers\\Page\\Customer_DashboardController", 1_160, 320, controllerColor, "Page Controller"
         );
 
         IClass cart = canvas.methodClass(
@@ -219,7 +222,7 @@ public class ClassDiagramPlugin implements VPPlugin, VPPluginCommandLineSupport 
             "store()"
         );
         IClass objectProfile = canvas.methodClass(
-            "ProfileController", 320, 840, controllerColor, "Object Controller",
+            "App\\Http\\Controllers\\Object\\ProfileController", 320, 840, controllerColor, "Object Controller",
             "edit()", "update()", "destroy()"
         );
         IClass transaction = canvas.methodClass(
@@ -368,6 +371,188 @@ public class ClassDiagramPlugin implements VPPlugin, VPPluginCommandLineSupport 
         canvas.dependency(discussionMessageSent, discussionMessage, "broadcasts");
         canvas.dependency(user, resetNotification, "sends");
         canvas.dependency(user, verifyNotification, "sends");
+    }
+
+    private static void createAuthClassDiagram(IPackage modelRoot) {
+        ClassCanvas canvas = classCanvas(modelRoot, "Class Diagram - Authentication and Profile");
+        Color c = new Color(198, 225, 255);
+        Color r = new Color(255, 224, 178);
+        Color m = new Color(255, 245, 157);
+        Color n = new Color(255, 204, 213);
+        Color model = new Color(232, 232, 232);
+
+        IClass base = canvas.methodClass("Controller", 40, 40, c, "Controller", true);
+        IClass session = canvas.methodClass("AuthenticatedSessionController", 360, 40, c, "Auth Controller", "create()", "store()", "destroy()");
+        IClass confirm = canvas.methodClass("ConfirmablePasswordController", 680, 40, c, "Auth Controller", "show()", "store()");
+        IClass prompt = canvas.methodClass("EmailVerificationPromptController", 1_000, 40, c, "Auth Controller", "__invoke()");
+        IClass notification = canvas.methodClass("EmailVerificationNotificationController", 40, 210, c, "Auth Controller", "store()");
+        IClass login = canvas.methodClass("LoginController", 360, 210, c, "Auth Controller", "showLoginForm()", "login()", "authenticated()", "showForgotPasswordForm()", "showRegistrationForm()");
+        IClass newPassword = canvas.methodClass("NewPasswordController", 680, 210, c, "Auth Controller", "create()", "store()");
+        IClass password = canvas.methodClass("PasswordController", 1_000, 210, c, "Auth Controller", "update()");
+        IClass reset = canvas.methodClass("PasswordResetLinkController", 40, 390, c, "Auth Controller", "create()", "store()");
+        IClass registered = canvas.methodClass("RegisteredUserController", 360, 390, c, "Auth Controller", "create()", "store()");
+        IClass verify = canvas.methodClass("VerifyEmailController", 680, 390, c, "Auth Controller", "__invoke()");
+        IClass profile = canvas.methodClass("App\\Http\\Controllers\\ProfileController", 1_000, 390, c, "Profile Controller", "edit()", "update()", "destroy()");
+        IClass objectProfile = canvas.methodClass("App\\Http\\Controllers\\Object\\ProfileController", 40, 570, c, "Profile Controller", "edit()", "update()", "destroy()");
+        IClass home = canvas.methodClass("HomeController", 360, 570, c, "Web Controller", "index()");
+        IClass page = canvas.methodClass("App\\Http\\Controllers\\Page\\Customer_DashboardController", 680, 570, c, "Page Controller");
+
+        IClass loginRequest = canvas.methodClass("LoginRequest", 1_000, 570, r, "Form Request", "authorize()", "rules()", "authenticate()", "throttleKey()");
+        IClass profileRequest = canvas.methodClass("ProfileUpdateRequest", 40, 750, r, "Form Request", "rules()");
+        IClass role = canvas.methodClass("EnsureUserRole", 360, 750, m, "Middleware", "handle()");
+        IClass resetMail = canvas.methodClass("ResetPasswordNotification", 680, 750, n, "Notification", "buildMailMessage()");
+        IClass verifyMail = canvas.methodClass("VerifyEmailNotification", 1_000, 750, n, "Notification", "buildMailMessage()");
+
+        IClass user = canvas.compactClass("User", 40, 930, model, "Model");
+        IClass buyer = canvas.compactClass("Buyer", 300, 930, model, "Model");
+        IClass seller = canvas.compactClass("Seller", 560, 930, model, "Model");
+        IClass lecturer = canvas.compactClass("Lecturer", 820, 930, model, "Model");
+        IClass master = canvas.compactClass("LectureMaster", 1_080, 930, model, "Model");
+
+        canvas.generalization(session, base);
+        canvas.generalization(confirm, base);
+        canvas.generalization(prompt, base);
+        canvas.generalization(notification, base);
+        canvas.generalization(login, base);
+        canvas.generalization(newPassword, base);
+        canvas.generalization(password, base);
+        canvas.generalization(reset, base);
+        canvas.generalization(registered, base);
+        canvas.generalization(verify, base);
+        canvas.generalization(profile, base);
+        canvas.generalization(objectProfile, base);
+        canvas.generalization(home, base);
+        canvas.generalization(page, home);
+        canvas.dependency(session, loginRequest, "uses");
+        canvas.dependency(profile, profileRequest, "uses");
+        canvas.dependency(objectProfile, profileRequest, "uses");
+        canvas.dependency(registered, user, "creates");
+        canvas.dependency(registered, buyer, "creates");
+        canvas.dependency(registered, seller, "creates");
+        canvas.dependency(registered, lecturer, "creates");
+        canvas.dependency(lecturer, master, "validates");
+        canvas.dependency(login, user, "uses");
+        canvas.dependency(user, resetMail, "sends");
+        canvas.dependency(user, verifyMail, "sends");
+    }
+
+    private static void createMarketplaceClassDiagram(IPackage modelRoot) {
+        ClassCanvas canvas = classCanvas(modelRoot, "Class Diagram - Marketplace and Seller");
+        Color c = new Color(198, 225, 255);
+        Color s = new Color(204, 242, 214);
+        Color model = new Color(232, 232, 232);
+
+        IClass base = canvas.methodClass("Controller", 40, 40, c, "Controller", true);
+        IClass home = canvas.methodClass("HomeController", 360, 40, c, "Web Controller", "index()");
+        IClass customer = canvas.methodClass("CustomerController", 680, 40, c, "Marketplace Controller", "index()", "searchSuggestions()", "products()", "showProduct()", "markNotificationsAsRead()");
+        IClass page = canvas.methodClass("App\\Http\\Controllers\\Page\\Customer_DashboardController", 1_000, 40, c, "Page Controller");
+        IClass cart = canvas.methodClass("CartController", 40, 240, c, "Marketplace Controller", "index()", "addToCart()", "update()", "remove()");
+        IClass product = canvas.methodClass("Product_catalogController", 360, 240, c, "Seller Controller", "store()", "update()");
+        IClass shop = canvas.methodClass("ShopController", 680, 240, c, "Seller Controller", "index()", "store()", "edit()", "update()");
+        IClass seller = canvas.methodClass("SellerController", 1_000, 240, c, "Seller Controller", "index()", "profile()", "editProfile()", "updateProfile()", "payments()");
+        IClass target = canvas.methodClass("SellerTargetController", 40, 440, c, "Seller Controller", "index()", "update()");
+        IClass transaction = canvas.methodClass("TransactionController", 360, 440, c, "Marketplace Controller", "checkout()", "process()", "payment()", "paymentStatus()", "finishPayment()", "reviewPayment()", "paymentProof()");
+        IClass media = canvas.methodClass("Media", 680, 440, s, "Support");
+        IClass notifier = canvas.methodClass("Notifier", 1_000, 440, s, "Support");
+
+        IClass buyer = canvas.compactClass("Buyer", 40, 700, model, "Model");
+        IClass sellerModel = canvas.compactClass("Seller", 300, 700, model, "Model");
+        IClass shopModel = canvas.compactClass("Shop", 560, 700, model, "Model");
+        IClass productModel = canvas.compactClass("Product_Catalog", 820, 700, model, "Model");
+        IClass supply = canvas.compactClass("Product_Supply", 1_080, 700, model, "Model");
+        IClass cartModel = canvas.compactClass("Cart", 40, 830, model, "Model");
+        IClass transactionModel = canvas.compactClass("Transaction", 300, 830, model, "Model");
+        IClass daily = canvas.compactClass("SellerDailyTarget", 560, 830, model, "Model");
+        IClass conversation = canvas.compactClass("Conversation", 820, 830, model, "Model");
+
+        canvas.generalization(home, base);
+        canvas.generalization(customer, base);
+        canvas.generalization(cart, base);
+        canvas.generalization(product, base);
+        canvas.generalization(shop, base);
+        canvas.generalization(seller, base);
+        canvas.generalization(target, base);
+        canvas.generalization(transaction, base);
+        canvas.generalization(page, customer);
+        canvas.dependency(cart, cartModel, "uses");
+        canvas.dependency(customer, productModel, "uses");
+        canvas.dependency(product, media, "uses");
+        canvas.dependency(product, productModel, "uses");
+        canvas.dependency(shop, notifier, "uses");
+        canvas.dependency(shop, shopModel, "uses");
+        canvas.dependency(seller, conversation, "uses");
+        canvas.dependency(seller, daily, "uses");
+        canvas.dependency(seller, notifier, "uses");
+        canvas.dependency(target, daily, "uses");
+        canvas.dependency(transaction, notifier, "uses");
+        canvas.dependency(transaction, transactionModel, "uses");
+    }
+
+    private static void createTrainingCommunicationClassDiagram(IPackage modelRoot) {
+        ClassCanvas canvas = classCanvas(modelRoot, "Class Diagram - Training and Communication");
+        Color c = new Color(198, 225, 255);
+        Color middle = new Color(255, 245, 157);
+        Color support = new Color(204, 242, 214);
+        Color event = new Color(230, 214, 250);
+        Color model = new Color(232, 232, 232);
+
+        IClass base = canvas.methodClass("Controller", 40, 40, c, "Controller", true);
+        IClass register = canvas.methodClass("RegisterController", 360, 40, c, "Training Controller", "store()");
+        IClass training = canvas.methodClass("TrainingController", 680, 40, c, "Training Controller", "index()", "show()", "register()", "learn()", "progress()");
+        IClass lecturer = canvas.methodClass("LecturerController", 1_000, 40, c, "Training Controller", "index()", "profile()", "editProfile()", "updateProfile()", "storeTraining()", "markAttendance()", "closeTraining()", "updateTraining()", "downloadCertificate()");
+        IClass chat = canvas.methodClass("ChatController", 40, 290, c, "Communication Controller", "index()", "start()", "show()", "store()", "fetch()");
+        IClass discussion = canvas.methodClass("DiscussionController", 360, 290, c, "Communication Controller", "index()", "store()", "show()", "storeMessage()", "fetch()", "leave()", "destroy()");
+        IClass certified = canvas.methodClass("EnsureSellerIsCertified", 680, 290, middle, "Middleware", "handle()");
+        IClass progress = canvas.methodClass("TrainingProgress", 1_000, 290, support, "Support");
+        IClass notifier = canvas.methodClass("Notifier", 40, 500, support, "Support");
+        IClass messageSent = canvas.methodClass("MessageSent", 360, 500, event, "Event", "broadcastOn()", "broadcastAs()", "broadcastWith()");
+        IClass discussionSent = canvas.methodClass("DiscussionMessageSent", 680, 500, event, "Event", "broadcastOn()", "broadcastAs()", "broadcastWith()");
+
+        IClass trainingModel = canvas.compactClass("Training", 1_000, 500, model, "Model");
+        IClass registerModel = canvas.compactClass("Register", 40, 700, model, "Model");
+        IClass lecturerModel = canvas.compactClass("Lecturer", 300, 700, model, "Model");
+        IClass sellerModel = canvas.compactClass("Seller", 560, 700, model, "Model");
+        IClass buyerModel = canvas.compactClass("Buyer", 820, 700, model, "Model");
+        IClass conversation = canvas.compactClass("Conversation", 1_080, 700, model, "Model");
+        IClass message = canvas.compactClass("Message", 40, 830, model, "Model");
+        IClass room = canvas.compactClass("DiscussionRoom", 300, 830, model, "Model");
+        IClass member = canvas.compactClass("DiscussionRoomMember", 560, 830, model, "Model");
+        IClass discussionMessage = canvas.compactClass("DiscussionMessage", 820, 830, model, "Model");
+
+        canvas.generalization(register, base);
+        canvas.generalization(training, base);
+        canvas.generalization(lecturer, base);
+        canvas.generalization(chat, base);
+        canvas.generalization(discussion, base);
+        canvas.dependency(register, trainingModel, "uses");
+        canvas.dependency(training, progress, "uses");
+        canvas.dependency(training, notifier, "uses");
+        canvas.dependency(training, trainingModel, "uses");
+        canvas.dependency(lecturer, progress, "uses");
+        canvas.dependency(lecturer, notifier, "uses");
+        canvas.dependency(lecturer, trainingModel, "uses");
+        canvas.dependency(certified, progress, "uses");
+        canvas.dependency(chat, conversation, "uses");
+        canvas.dependency(chat, message, "uses");
+        canvas.dependency(chat, messageSent, "broadcasts");
+        canvas.dependency(chat, notifier, "uses");
+        canvas.dependency(discussion, room, "uses");
+        canvas.dependency(discussion, member, "uses");
+        canvas.dependency(discussion, discussionMessage, "uses");
+        canvas.dependency(discussion, discussionSent, "broadcasts");
+        canvas.dependency(discussion, notifier, "uses");
+        canvas.dependency(messageSent, message, "broadcasts");
+        canvas.dependency(discussionSent, discussionMessage, "broadcasts");
+    }
+
+    private static ClassCanvas classCanvas(IPackage modelRoot, String title) {
+        DiagramManager diagramManager = ApplicationManager.instance().getDiagramManager();
+        IDiagramUIModel diagram =
+            diagramManager.createDiagram(DiagramManager.DIAGRAM_TYPE_CLASS_DIAGRAM);
+        diagram.setName(title);
+        diagram.setGridVisible(false);
+        modelRoot.addSubDiagram(diagram);
+        return new ClassCanvas(diagramManager, diagram, modelRoot);
     }
 
     private static void createDomainDiagram(IPackage modelRoot) {
