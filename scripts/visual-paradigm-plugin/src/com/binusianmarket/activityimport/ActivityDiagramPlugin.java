@@ -10,7 +10,6 @@ import com.vp.plugin.diagram.IConnectorUIModel;
 import com.vp.plugin.diagram.IDiagramElement;
 import com.vp.plugin.diagram.IDiagramUIModel;
 import com.vp.plugin.diagram.IShapeUIModel;
-import com.vp.plugin.diagram.shape.ITextBoxUIModel;
 import com.vp.plugin.model.IActivity;
 import com.vp.plugin.model.IActivityAction;
 import com.vp.plugin.model.IActivityFinalNode;
@@ -310,15 +309,6 @@ public class ActivityDiagramPlugin implements VPPlugin, VPPluginCommandLineSuppo
             shape.setBounds(x, y, width, height);
             shape.setCustomText(model.getName());
             shape.setRequestResetCaption(true);
-            if (width > 70) {
-                IDiagramElement rawText =
-                    diagramManager.createDiagramElement(diagram, "TextBox");
-                if (rawText instanceof ITextBoxUIModel) {
-                    ITextBoxUIModel textBox = (ITextBoxUIModel) rawText;
-                    textBox.setPlainText(model.getName());
-                    textBox.setBounds(x + 12, y + 8, width - 24, height - 16);
-                }
-            }
             return shape;
         }
 

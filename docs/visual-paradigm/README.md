@@ -33,6 +33,28 @@ Diagram mencakup:
 - Percabangan bukti pembayaran ditolak dan diunggah ulang
 - Aksi untuk Pembeli, Sistem, dan Seller
 
+### Seluruh Activity Diagram Use Case
+
+[`Binusian-Market-Activity-Diagrams.vpp`](Binusian-Market-Activity-Diagrams.vpp)
+
+File gabungan tersebut berisi **149 activity diagram** untuk seluruh use case
+unik dari sumber PlantUML. Duplikat use case yang muncul pada overview,
+diagram per aktor, dan target requirement digabung menjadi satu diagram.
+
+Diagram dikelompokkan menjadi:
+
+- Akun dan Akses
+- Pembeli dan Transaksi
+- Toko dan Seller
+- Pelatihan dan Sertifikasi
+- Komunikasi dan Diskusi
+- Target Pengembangan
+- Ringkasan
+
+Setiap activity diagram memiliki start node, action Pembeli/Seller/Dosen/
+Sistem, decision node, guard `Ya`/`Tidak`, control flow, dan final node yang
+dapat diedit langsung.
+
 ## Cara membuka
 
 1. Buka Visual Paradigm.
@@ -40,6 +62,7 @@ Diagram mencakup:
 3. Pilih salah satu project:
    - `Binusian-Market-Use-Cases.vpp` untuk use case.
    - `Binusian-Market-Activity-Purchase.vpp` untuk activity diagram.
+   - `Binusian-Market-Activity-Diagrams.vpp` untuk seluruh activity diagram use case.
 4. Buka salah satu diagram melalui **Diagram Tree**.
 
 Pada project use case, semua aktor, use case, asosiasi, include, dan extend
