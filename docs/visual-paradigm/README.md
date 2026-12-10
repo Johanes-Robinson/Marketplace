@@ -37,7 +37,15 @@ dapat diedit langsung.
 
 [`Binusian-Market-Class-Diagram.vpp`](Binusian-Market-Class-Diagram.vpp)
 
-Class diagram domain utama berisi 18 kelas Eloquent:
+Project class diagram aplikasi berisi dua canvas:
+
+1. **Application Architecture** — controller, form request, middleware,
+   support class, event, notification, provider, dan model beserta operasi
+   utama, inheritance, serta dependency yang digunakan kode aplikasi.
+2. **Domain Model** — 18 kelas Eloquent dengan atribut lengkap, penanda
+   `PK`/`FK`, relasi, dan multiplicity.
+
+18 kelas domain tersebut adalah:
 
 - `User`, `Buyer`, `Seller`, `Lecturer`, dan `LectureMaster`
 - `Shop`, `Product_Catalog`, `Product_Supply`, `Cart`, dan `Transaction`
@@ -46,9 +54,10 @@ Class diagram domain utama berisi 18 kelas Eloquent:
 - `DiscussionRoom`, `DiscussionRoomMember`, dan `DiscussionMessage`
 - `SellerDailyTarget`
 
-Setiap kelas menampilkan atribut utama, penanda `PK`/`FK`, relasi antarkelas,
-multiplicity, serta stereotype `Eloquent Model`. Warna kotak membedakan domain
-akun, marketplace, pelatihan, komunikasi, dan target.
+Setiap kelas model menampilkan atribut utama, penanda `PK`/`FK`, relasi
+antarkelas, multiplicity, serta stereotype `Eloquent Model`. Warna kotak
+membedakan controller, request, middleware, support, event, notification,
+model, dan domain bisnis.
 
 ## Cara membuka
 
@@ -57,7 +66,7 @@ akun, marketplace, pelatihan, komunikasi, dan target.
 3. Pilih salah satu project:
    - `Binusian-Market-Use-Cases.vpp` untuk use case.
    - `Binusian-Market-Activity-Diagrams.vpp` untuk enam activity diagram utama.
-   - `Binusian-Market-Class-Diagram.vpp` untuk class diagram domain.
+   - `Binusian-Market-Class-Diagram.vpp` untuk class diagram aplikasi.
 4. Buka salah satu diagram melalui **Diagram Tree**.
 
 Pada project use case, semua aktor, use case, asosiasi, include, dan extend

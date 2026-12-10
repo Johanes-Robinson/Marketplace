@@ -15,7 +15,9 @@ import com.vp.plugin.model.IAssociationEnd;
 import com.vp.plugin.model.IAttribute;
 import com.vp.plugin.model.IClass;
 import com.vp.plugin.model.IDependency;
+import com.vp.plugin.model.IGeneralization;
 import com.vp.plugin.model.IModelElement;
+import com.vp.plugin.model.IOperation;
 import com.vp.plugin.model.IPackage;
 import com.vp.plugin.model.IRelationshipEnd;
 import com.vp.plugin.model.factory.IModelElementFactory;
@@ -73,11 +75,307 @@ public class ClassDiagramPlugin implements VPPlugin, VPPluginCommandLineSupport 
         IModelElementFactory factory = IModelElementFactory.instance();
 
         IPackage modelRoot = factory.createPackage();
-        modelRoot.setName("Binusian Market - Domain Model");
+        modelRoot.setName("Binusian Market - Application Class Diagrams");
 
+        createApplicationDiagram(modelRoot);
+        createDomainDiagram(modelRoot);
+
+        File parent = outputFile.getParentFile();
+        if (parent != null && !parent.isDirectory() && !parent.mkdirs()) {
+            throw new IllegalStateException("Cannot create output directory: " + parent);
+        }
+        if (!projectManager.saveProjectAs(outputFile)) {
+            throw new IllegalStateException(
+                "Visual Paradigm failed to save project: " + outputFile
+            );
+        }
+        System.out.println("Saved class diagrams: " + outputFile.getAbsolutePath());
+    }
+
+    private static void createApplicationDiagram(IPackage modelRoot) {
+        DiagramManager diagramManager = ApplicationManager.instance().getDiagramManager();
         IDiagramUIModel diagram =
             diagramManager.createDiagram(DiagramManager.DIAGRAM_TYPE_CLASS_DIAGRAM);
-        diagram.setName("Class Diagram - Binusian Market");
+        diagram.setName("Class Diagram - Application Architecture");
+        diagram.setGridVisible(false);
+        modelRoot.addSubDiagram(diagram);
+
+        ClassCanvas canvas = new ClassCanvas(diagramManager, diagram, modelRoot);
+        Color controllerColor = new Color(198, 225, 255);
+        Color requestColor = new Color(255, 224, 178);
+        Color middlewareColor = new Color(255, 245, 157);
+        Color supportColor = new Color(204, 242, 214);
+        Color eventColor = new Color(230, 214, 250);
+        Color notificationColor = new Color(255, 204, 213);
+        Color modelColor = new Color(232, 232, 232);
+
+        IClass baseController = canvas.methodClass(
+            "Controller", 40, 40, controllerColor, "Controller", true
+        );
+        IClass authenticatedSession = canvas.methodClass(
+            "AuthenticatedSessionController", 40, 190, controllerColor, "Controller",
+            "create()", "store()", "destroy()"
+        );
+        IClass confirmablePassword = canvas.methodClass(
+            "ConfirmablePasswordController", 320, 190, controllerColor, "Controller",
+            "show()", "store()"
+        );
+        IClass emailNotification = canvas.methodClass(
+            "EmailVerificationNotificationController", 600, 190, controllerColor, "Controller",
+            "store()"
+        );
+        IClass emailPrompt = canvas.methodClass(
+            "EmailVerificationPromptController", 880, 190, controllerColor, "Controller",
+            "__invoke()"
+        );
+        IClass login = canvas.methodClass(
+            "LoginController", 40, 320, controllerColor, "Controller",
+            "showLoginForm()", "login()", "authenticated()",
+            "showForgotPasswordForm()", "showRegistrationForm()"
+        );
+        IClass newPassword = canvas.methodClass(
+            "NewPasswordController", 320, 320, controllerColor, "Controller",
+            "create()", "store()"
+        );
+        IClass password = canvas.methodClass(
+            "PasswordController", 600, 320, controllerColor, "Controller",
+            "update()"
+        );
+        IClass resetLink = canvas.methodClass(
+            "PasswordResetLinkController", 880, 320, controllerColor, "Controller",
+            "create()", "store()"
+        );
+        IClass registeredUser = canvas.methodClass(
+            "RegisteredUserController", 40, 450, controllerColor, "Controller",
+            "create()", "store()"
+        );
+        IClass verifyEmail = canvas.methodClass(
+            "VerifyEmailController", 320, 450, controllerColor, "Controller",
+            "__invoke()"
+        );
+        IClass home = canvas.methodClass(
+            "HomeController", 600, 450, controllerColor, "Controller",
+            "index()"
+        );
+        IClass mediaController = canvas.methodClass(
+            "MediaController", 880, 450, controllerColor, "Controller",
+            "show()"
+        );
+        IClass profile = canvas.methodClass(
+            "ProfileController", 1_160, 190, controllerColor, "Controller",
+            "edit()", "update()", "destroy()"
+        );
+        IClass customerPage = canvas.methodClass(
+            "Customer_DashboardController", 1_160, 320, controllerColor, "Page Controller"
+        );
+
+        IClass cart = canvas.methodClass(
+            "CartController", 40, 580, controllerColor, "Object Controller",
+            "index()", "addToCart()", "update()", "remove()"
+        );
+        IClass customer = canvas.methodClass(
+            "CustomerController", 320, 580, controllerColor, "Object Controller",
+            "index()", "searchSuggestions()", "products()",
+            "showProduct()", "markNotificationsAsRead()"
+        );
+        IClass productCatalog = canvas.methodClass(
+            "Product_catalogController", 600, 580, controllerColor, "Object Controller",
+            "store()", "update()"
+        );
+        IClass shop = canvas.methodClass(
+            "ShopController", 880, 580, controllerColor, "Object Controller",
+            "index()", "store()", "edit()", "update()"
+        );
+        IClass seller = canvas.methodClass(
+            "SellerController", 1_160, 580, controllerColor, "Object Controller",
+            "index()", "profile()", "editProfile()", "updateProfile()",
+            "payments()"
+        );
+        IClass chat = canvas.methodClass(
+            "ChatController", 40, 710, controllerColor, "Object Controller",
+            "index()", "start()", "show()", "store()", "fetch()"
+        );
+        IClass discussion = canvas.methodClass(
+            "DiscussionController", 320, 710, controllerColor, "Object Controller",
+            "index()", "store()", "show()", "storeMessage()",
+            "fetch()", "leave()", "destroy()"
+        );
+        IClass lecturer = canvas.methodClass(
+            "LecturerController", 600, 710, controllerColor, "Object Controller",
+            "index()", "profile()", "editProfile()", "updateProfile()",
+            "storeTraining()", "markAttendance()", "closeTraining()",
+            "updateTraining()", "downloadCertificate()"
+        );
+        IClass sellerTarget = canvas.methodClass(
+            "SellerTargetController", 880, 710, controllerColor, "Object Controller",
+            "index()", "update()"
+        );
+        IClass trainingController = canvas.methodClass(
+            "TrainingController", 1_160, 710, controllerColor, "Object Controller",
+            "index()", "show()", "register()", "learn()", "progress()"
+        );
+        IClass registerController = canvas.methodClass(
+            "RegisterController", 40, 840, controllerColor, "Object Controller",
+            "store()"
+        );
+        IClass objectProfile = canvas.methodClass(
+            "ProfileController", 320, 840, controllerColor, "Object Controller",
+            "edit()", "update()", "destroy()"
+        );
+        IClass transaction = canvas.methodClass(
+            "TransactionController", 600, 840, controllerColor, "Object Controller",
+            "checkout()", "process()", "payment()", "paymentStatus()",
+            "finishPayment()", "reviewPayment()", "paymentProof()"
+        );
+
+        IClass loginRequest = canvas.methodClass(
+            "LoginRequest", 1_440, 190, requestColor, "Form Request",
+            "authorize()", "rules()", "authenticate()", "throttleKey()"
+        );
+        IClass profileRequest = canvas.methodClass(
+            "ProfileUpdateRequest", 1_720, 190, requestColor, "Form Request",
+            "rules()"
+        );
+        IClass roleMiddleware = canvas.methodClass(
+            "EnsureUserRole", 1_440, 320, middlewareColor, "Middleware",
+            "handle()"
+        );
+        IClass certifiedMiddleware = canvas.methodClass(
+            "EnsureSellerIsCertified", 1_720, 320, middlewareColor, "Middleware",
+            "handle()"
+        );
+        IClass media = canvas.methodClass(
+            "Media", 1_440, 450, supportColor, "Support"
+        );
+        IClass notifier = canvas.methodClass(
+            "Notifier", 1_720, 450, supportColor, "Support"
+        );
+        IClass progress = canvas.methodClass(
+            "TrainingProgress", 1_440, 580, supportColor, "Support"
+        );
+        IClass messageSent = canvas.methodClass(
+            "MessageSent", 1_720, 580, eventColor, "Event",
+            "broadcastOn()", "broadcastAs()", "broadcastWith()"
+        );
+        IClass discussionMessageSent = canvas.methodClass(
+            "DiscussionMessageSent", 1_440, 710, eventColor, "Event",
+            "broadcastOn()", "broadcastAs()", "broadcastWith()"
+        );
+        IClass resetNotification = canvas.methodClass(
+            "ResetPasswordNotification", 1_720, 710, notificationColor, "Notification",
+            "buildMailMessage()"
+        );
+        IClass verifyNotification = canvas.methodClass(
+            "VerifyEmailNotification", 1_440, 840, notificationColor, "Notification",
+            "buildMailMessage()"
+        );
+        IClass provider = canvas.methodClass(
+            "AppServiceProvider", 1_720, 840, eventColor, "Provider",
+            "register()", "boot()"
+        );
+
+        IClass user = canvas.compactClass("User", 40, 1_100, modelColor, "Model");
+        IClass buyer = canvas.compactClass("Buyer", 300, 1_100, modelColor, "Model");
+        IClass sellerModel = canvas.compactClass("Seller", 560, 1_100, modelColor, "Model");
+        IClass lecturerModel = canvas.compactClass("Lecturer", 820, 1_100, modelColor, "Model");
+        IClass lectureMaster = canvas.compactClass("LectureMaster", 1_080, 1_100, modelColor, "Model");
+        IClass shopModel = canvas.compactClass("Shop", 1_340, 1_100, modelColor, "Model");
+        IClass productCatalogModel = canvas.compactClass("Product_Catalog", 1_600, 1_100, modelColor, "Model");
+        IClass productSupply = canvas.compactClass("Product_Supply", 40, 1_230, modelColor, "Model");
+        IClass cartModel = canvas.compactClass("Cart", 300, 1_230, modelColor, "Model");
+        IClass transactionModel = canvas.compactClass("Transaction", 560, 1_230, modelColor, "Model");
+        IClass dailyTarget = canvas.compactClass("SellerDailyTarget", 820, 1_230, modelColor, "Model");
+        IClass trainingModel = canvas.compactClass("Training", 1_080, 1_230, modelColor, "Model");
+        IClass register = canvas.compactClass("Register", 1_340, 1_230, modelColor, "Model");
+        IClass conversation = canvas.compactClass("Conversation", 1_600, 1_230, modelColor, "Model");
+        IClass message = canvas.compactClass("Message", 40, 1_360, modelColor, "Model");
+        IClass discussionRoom = canvas.compactClass("DiscussionRoom", 300, 1_360, modelColor, "Model");
+        IClass roomMember = canvas.compactClass("DiscussionRoomMember", 560, 1_360, modelColor, "Model");
+        IClass discussionMessage = canvas.compactClass("DiscussionMessage", 820, 1_360, modelColor, "Model");
+
+        canvas.generalization(authenticatedSession, baseController);
+        canvas.generalization(confirmablePassword, baseController);
+        canvas.generalization(emailNotification, baseController);
+        canvas.generalization(emailPrompt, baseController);
+        canvas.generalization(login, baseController);
+        canvas.generalization(newPassword, baseController);
+        canvas.generalization(password, baseController);
+        canvas.generalization(resetLink, baseController);
+        canvas.generalization(registeredUser, baseController);
+        canvas.generalization(verifyEmail, baseController);
+        canvas.generalization(home, baseController);
+        canvas.generalization(mediaController, baseController);
+        canvas.generalization(profile, baseController);
+        canvas.generalization(cart, baseController);
+        canvas.generalization(customer, baseController);
+        canvas.generalization(productCatalog, baseController);
+        canvas.generalization(shop, baseController);
+        canvas.generalization(seller, baseController);
+        canvas.generalization(chat, baseController);
+        canvas.generalization(discussion, baseController);
+        canvas.generalization(lecturer, baseController);
+        canvas.generalization(sellerTarget, baseController);
+        canvas.generalization(trainingController, baseController);
+        canvas.generalization(registerController, baseController);
+        canvas.generalization(objectProfile, baseController);
+        canvas.generalization(transaction, baseController);
+        canvas.generalization(customerPage, customer);
+
+        canvas.dependency(authenticatedSession, loginRequest, "uses");
+        canvas.dependency(profile, profileRequest, "uses");
+        canvas.dependency(objectProfile, profileRequest, "uses");
+        canvas.dependency(mediaController, media, "uses");
+        canvas.dependency(registeredUser, user, "creates");
+        canvas.dependency(registeredUser, buyer, "creates");
+        canvas.dependency(registeredUser, sellerModel, "creates");
+        canvas.dependency(registeredUser, lecturerModel, "creates");
+        canvas.dependency(login, user, "uses");
+        canvas.dependency(login, buyer, "uses");
+        canvas.dependency(cart, cartModel, "uses");
+        canvas.dependency(customer, conversation, "uses");
+        canvas.dependency(customer, productCatalogModel, "uses");
+        canvas.dependency(productCatalog, media, "uses");
+        canvas.dependency(productCatalog, productCatalogModel, "uses");
+        canvas.dependency(shop, trainingController, "delegates");
+        canvas.dependency(shop, progress, "uses");
+        canvas.dependency(seller, conversation, "uses");
+        canvas.dependency(seller, discussionMessage, "uses");
+        canvas.dependency(seller, dailyTarget, "uses");
+        canvas.dependency(seller, notifier, "uses");
+        canvas.dependency(seller, progress, "uses");
+        canvas.dependency(chat, conversation, "uses");
+        canvas.dependency(chat, message, "uses");
+        canvas.dependency(chat, messageSent, "broadcasts");
+        canvas.dependency(chat, notifier, "uses");
+        canvas.dependency(discussion, discussionRoom, "uses");
+        canvas.dependency(discussion, roomMember, "uses");
+        canvas.dependency(discussion, discussionMessage, "uses");
+        canvas.dependency(discussion, discussionMessageSent, "broadcasts");
+        canvas.dependency(discussion, notifier, "uses");
+        canvas.dependency(lecturer, conversation, "uses");
+        canvas.dependency(lecturer, notifier, "uses");
+        canvas.dependency(lecturer, progress, "uses");
+        canvas.dependency(lecturer, trainingModel, "uses");
+        canvas.dependency(sellerTarget, dailyTarget, "uses");
+        canvas.dependency(trainingController, notifier, "uses");
+        canvas.dependency(trainingController, progress, "uses");
+        canvas.dependency(trainingController, trainingModel, "uses");
+        canvas.dependency(transaction, notifier, "uses");
+        canvas.dependency(transaction, transactionModel, "uses");
+        canvas.dependency(certifiedMiddleware, progress, "uses");
+        canvas.dependency(notifier, user, "notifies");
+        canvas.dependency(messageSent, message, "broadcasts");
+        canvas.dependency(discussionMessageSent, discussionMessage, "broadcasts");
+        canvas.dependency(user, resetNotification, "sends");
+        canvas.dependency(user, verifyNotification, "sends");
+    }
+
+    private static void createDomainDiagram(IPackage modelRoot) {
+        DiagramManager diagramManager = ApplicationManager.instance().getDiagramManager();
+        IModelElementFactory factory = IModelElementFactory.instance();
+        IDiagramUIModel diagram =
+            diagramManager.createDiagram(DiagramManager.DIAGRAM_TYPE_CLASS_DIAGRAM);
+        diagram.setName("Class Diagram - Domain Model");
         diagram.setGridVisible(false);
         modelRoot.addSubDiagram(diagram);
 
@@ -299,17 +597,6 @@ public class ClassDiagramPlugin implements VPPlugin, VPPluginCommandLineSupport 
         canvas.association(discussionRoom, discussionMessage, "berisi", "1", "0..*");
         canvas.association(user, discussionMessage, "mengirim", "1", "0..*");
 
-        File parent = outputFile.getParentFile();
-        if (parent != null && !parent.isDirectory() && !parent.mkdirs()) {
-            throw new IllegalStateException("Cannot create output directory: " + parent);
-        }
-        if (!projectManager.saveProjectAs(outputFile)) {
-            throw new IllegalStateException(
-                "Visual Paradigm failed to save project: " + outputFile
-            );
-        }
-
-        System.out.println("Saved class diagram: " + outputFile.getAbsolutePath());
     }
 
     private static final class ClassCanvas {
@@ -375,6 +662,103 @@ public class ClassDiagramPlugin implements VPPlugin, VPPluginCommandLineSupport 
             return model;
         }
 
+        private IClass methodClass(
+            String name,
+            int x,
+            int y,
+            Color color,
+            String stereotype,
+            String... methods
+        ) {
+            return methodClass(name, x, y, color, stereotype, false, methods);
+        }
+
+        private IClass methodClass(
+            String name,
+            int x,
+            int y,
+            Color color,
+            String stereotype,
+            boolean abstractClass,
+            String... methods
+        ) {
+            IClass model = factory.createClass();
+            model.setName(name);
+            model.setAbstract(abstractClass);
+            model.addStereotype(stereotype);
+            modelPackage.addChild(model);
+
+            for (String methodName : methods) {
+                IOperation operation = model.createOperation();
+                operation.setName(
+                    methodName.endsWith("()")
+                        ? methodName.substring(0, methodName.length() - 2)
+                        : methodName
+                );
+                operation.setVisibility(IClass.VISIBILITY_PUBLIC);
+                model.addOperation(operation);
+            }
+
+            IShapeUIModel shape = createShape(
+                model,
+                name,
+                x,
+                y,
+                color,
+                HEADER_AND_PADDING + methods.length * LINE_HEIGHT
+            );
+            classes.put(name, model);
+            shapes.put(model, shape);
+            return model;
+        }
+
+        private IClass compactClass(
+            String name,
+            int x,
+            int y,
+            Color color,
+            String stereotype
+        ) {
+            IClass model = factory.createClass();
+            model.setName(name);
+            model.addStereotype(stereotype);
+            modelPackage.addChild(model);
+
+            IShapeUIModel shape = createShape(
+                model,
+                name,
+                x,
+                y,
+                color,
+                HEADER_AND_PADDING
+            );
+            classes.put(name, model);
+            shapes.put(model, shape);
+            return model;
+        }
+
+        private IShapeUIModel createShape(
+            IClass model,
+            String name,
+            int x,
+            int y,
+            Color color,
+            int height
+        ) {
+            IDiagramElement raw = diagramManager.createDiagramElement(diagram, model);
+            if (!(raw instanceof IShapeUIModel)) {
+                throw new IllegalStateException(
+                    "Visual Paradigm did not create a class shape for " + name
+                );
+            }
+            IShapeUIModel shape = (IShapeUIModel) raw;
+            shape.setBounds(x, y, CLASS_WIDTH, height);
+            shape.setBackground(color);
+            shape.setForeground(Color.BLACK);
+            shape.setRequestResetCaption(true);
+            return shape;
+        }
+
         private void association(
             IClass from,
             IClass to,
@@ -405,6 +789,13 @@ public class ClassDiagramPlugin implements VPPlugin, VPPluginCommandLineSupport 
             dependency.setTo(to);
             dependency.setName(name);
             createConnector(dependency, from, to);
+        }
+
+        private void generalization(IClass child, IClass parent) {
+            IGeneralization generalization = factory.createGeneralization();
+            generalization.setFrom(child);
+            generalization.setTo(parent);
+            createConnector(generalization, child, parent);
         }
 
         private void createConnector(
