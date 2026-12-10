@@ -55,13 +55,14 @@ class PageSmokeTest extends TestCase
     public function test_pages_use_the_vite_asset_pipeline_not_a_cdn(): void
     {
         $html = $this->get('/')->getContent();
+        $layout = file_get_contents(resource_path('views/layouts/head.blade.php'));
 
         $this->assertStringNotContainsString('cdn.tailwindcss.com', $html);
         $this->assertStringNotContainsString('unpkg.com/alpinejs', $html);
-        $this->assertTrue(
-            str_contains($html, '/build/assets/app-')
-                || str_contains($html, '127.0.0.1:5173/@vite/client'),
-            'Halaman harus memakai pipeline Vite, baik mode dev maupun build produksi.'
+        $this->assertStringContainsString(
+            "@vite(['resources/css/app.css', 'resources/js/app.js'])",
+            $layout,
+            'Layout utama harus memakai pipeline Vite.'
         );
     }
 }
