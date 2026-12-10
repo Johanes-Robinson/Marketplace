@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin
+    id="com.binusianmarket.classdiagram"
+    name="Binusian Market Class Diagram Importer"
+    description="Creates an editable Visual Paradigm class diagram for the marketplace domain model."
+    provider="Binusian Market"
+    class="com.binusianmarket.classdiagram.ClassDiagramPlugin">
+  <runtime>
+    <library path="lib/class-diagram-importer.jar" relativePath="true"/>
+  </runtime>
+</plugin>

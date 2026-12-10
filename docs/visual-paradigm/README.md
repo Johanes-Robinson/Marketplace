@@ -33,6 +33,23 @@ Setiap activity diagram memiliki start node, action Pembeli/Seller/Dosen/
 Sistem, decision node, guard `Ya`/`Tidak`, control flow, dan final node yang
 dapat diedit langsung.
 
+## Class Diagram
+
+[`Binusian-Market-Class-Diagram.vpp`](Binusian-Market-Class-Diagram.vpp)
+
+Class diagram domain utama berisi 18 kelas Eloquent:
+
+- `User`, `Buyer`, `Seller`, `Lecturer`, dan `LectureMaster`
+- `Shop`, `Product_Catalog`, `Product_Supply`, `Cart`, dan `Transaction`
+- `Training` dan `Register`
+- `Conversation` dan `Message`
+- `DiscussionRoom`, `DiscussionRoomMember`, dan `DiscussionMessage`
+- `SellerDailyTarget`
+
+Setiap kelas menampilkan atribut utama, penanda `PK`/`FK`, relasi antarkelas,
+multiplicity, serta stereotype `Eloquent Model`. Warna kotak membedakan domain
+akun, marketplace, pelatihan, komunikasi, dan target.
+
 ## Cara membuka
 
 1. Buka Visual Paradigm.
@@ -40,6 +57,7 @@ dapat diedit langsung.
 3. Pilih salah satu project:
    - `Binusian-Market-Use-Cases.vpp` untuk use case.
    - `Binusian-Market-Activity-Diagrams.vpp` untuk enam activity diagram utama.
+   - `Binusian-Market-Class-Diagram.vpp` untuk class diagram domain.
 4. Buka salah satu diagram melalui **Diagram Tree**.
 
 Pada project use case, semua aktor, use case, asosiasi, include, dan extend
