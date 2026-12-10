@@ -17,39 +17,17 @@ use case, satu canvas untuk setiap file PlantUML:
 
 ## Activity Diagram
 
-[`Binusian-Market-Activity-Purchase.vpp`](Binusian-Market-Activity-Purchase.vpp)
-
-Project terpisah tersebut berisi activity diagram native untuk alur pembelian
-produk end-to-end: pembeli memilih produk, checkout, sistem memvalidasi stok
-dan membuat pesanan, pembeli mengunggah bukti pembayaran, lalu seller
-meninjau dan menyetujui atau menolak bukti tersebut.
-
-Diagram mencakup:
-
-- Alur utama pembelian produk
-- Percabangan keranjang kosong
-- Percabangan stok tidak mencukupi
-- Perulangan setelah pembeli menyesuaikan keranjang
-- Percabangan bukti pembayaran ditolak dan diunggah ulang
-- Aksi untuk Pembeli, Sistem, dan Seller
-
-### Seluruh Activity Diagram Use Case
-
 [`Binusian-Market-Activity-Diagrams.vpp`](Binusian-Market-Activity-Diagrams.vpp)
 
-File gabungan tersebut berisi **149 activity diagram** untuk seluruh use case
-unik dari sumber PlantUML. Duplikat use case yang muncul pada overview,
-diagram per aktor, dan target requirement digabung menjadi satu diagram.
+Project tersebut berisi enam activity diagram native untuk alur terpenting
+aplikasi:
 
-Diagram dikelompokkan menjadi:
-
-- Akun dan Akses
-- Pembeli dan Transaksi
-- Toko dan Seller
-- Pelatihan dan Sertifikasi
-- Komunikasi dan Diskusi
-- Target Pengembangan
-- Ringkasan
+1. Akun dan Akses
+2. Pembelian Produk
+3. Operasional Seller
+4. Pelatihan dan Sertifikasi
+5. Chat dan Diskusi
+6. Target Harian dan Notifikasi
 
 Setiap activity diagram memiliki start node, action Pembeli/Seller/Dosen/
 Sistem, decision node, guard `Ya`/`Tidak`, control flow, dan final node yang
@@ -61,8 +39,7 @@ dapat diedit langsung.
 2. Pilih **File > Open Project**.
 3. Pilih salah satu project:
    - `Binusian-Market-Use-Cases.vpp` untuk use case.
-   - `Binusian-Market-Activity-Purchase.vpp` untuk activity diagram.
-   - `Binusian-Market-Activity-Diagrams.vpp` untuk seluruh activity diagram use case.
+   - `Binusian-Market-Activity-Diagrams.vpp` untuk enam activity diagram utama.
 4. Buka salah satu diagram melalui **Diagram Tree**.
 
 Pada project use case, semua aktor, use case, asosiasi, include, dan extend
