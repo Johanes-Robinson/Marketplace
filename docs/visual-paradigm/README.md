@@ -45,7 +45,10 @@ Project class diagram aplikasi berisi satu canvas yang mewakili seluruh sistem:
   dan view component.
 - Seluruh model domain beserta relasi antarmodel dan multiplicity.
 - Method utama pada controller dan komponen aplikasi.
-- Dependency, inheritance, stereotype, dan pembeda warna per lapisan.
+- Dependency, method, stereotype, dan pembeda warna per lapisan.
+
+Canvas disusun dalam tiga area visual—controller/presentation, service dan
+event pendukung, serta domain model—agar garis relasi tidak saling melintang.
 
 18 kelas domain tersebut adalah:
 

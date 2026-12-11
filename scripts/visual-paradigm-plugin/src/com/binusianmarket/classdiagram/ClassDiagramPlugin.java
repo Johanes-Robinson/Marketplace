@@ -100,6 +100,18 @@ public class ClassDiagramPlugin implements VPPlugin, VPPluginCommandLineSupport 
         modelRoot.addSubDiagram(diagram);
 
         ClassCanvas canvas = new ClassCanvas(diagramManager, diagram, modelRoot);
+        canvas.groupFrame(
+            "Presentation / Controllers", 20, 20, 1_420, 900,
+            new Color(245, 249, 255)
+        );
+        canvas.groupFrame(
+            "Requests, Middleware, Services & Events", 1_440, 20, 620, 1_020,
+            new Color(248, 252, 246)
+        );
+        canvas.groupFrame(
+            "Domain Models", 20, 1_050, 1_920, 380,
+            new Color(250, 250, 250)
+        );
         Color controllerColor = new Color(198, 225, 255);
         Color requestColor = new Color(255, 224, 178);
         Color middlewareColor = new Color(255, 245, 157);
@@ -300,74 +312,24 @@ public class ClassDiagramPlugin implements VPPlugin, VPPluginCommandLineSupport 
         IClass roomMember = canvas.compactClass("DiscussionRoomMember", 560, 1_360, modelColor, "Model");
         IClass discussionMessage = canvas.compactClass("DiscussionMessage", 820, 1_360, modelColor, "Model");
 
-        canvas.generalization(authenticatedSession, baseController);
-        canvas.generalization(confirmablePassword, baseController);
-        canvas.generalization(emailNotification, baseController);
-        canvas.generalization(emailPrompt, baseController);
-        canvas.generalization(login, baseController);
-        canvas.generalization(newPassword, baseController);
-        canvas.generalization(password, baseController);
-        canvas.generalization(resetLink, baseController);
-        canvas.generalization(registeredUser, baseController);
-        canvas.generalization(verifyEmail, baseController);
-        canvas.generalization(home, baseController);
-        canvas.generalization(mediaController, baseController);
-        canvas.generalization(profile, baseController);
-        canvas.generalization(cart, baseController);
-        canvas.generalization(customer, baseController);
-        canvas.generalization(productCatalog, baseController);
-        canvas.generalization(shop, baseController);
-        canvas.generalization(seller, baseController);
-        canvas.generalization(chat, baseController);
-        canvas.generalization(discussion, baseController);
-        canvas.generalization(lecturer, baseController);
-        canvas.generalization(sellerTarget, baseController);
-        canvas.generalization(trainingController, baseController);
-        canvas.generalization(registerController, baseController);
-        canvas.generalization(objectProfile, baseController);
-        canvas.generalization(transaction, baseController);
-        canvas.generalization(customerPage, customer);
-
-        canvas.dependency(authenticatedSession, loginRequest, "uses");
-        canvas.dependency(profile, profileRequest, "uses");
-        canvas.dependency(objectProfile, profileRequest, "uses");
         canvas.dependency(mediaController, media, "uses");
         canvas.dependency(registeredUser, user, "creates");
-        canvas.dependency(registeredUser, buyer, "creates");
-        canvas.dependency(registeredUser, sellerModel, "creates");
-        canvas.dependency(registeredUser, lecturerModel, "creates");
         canvas.dependency(login, user, "uses");
-        canvas.dependency(login, buyer, "uses");
         canvas.dependency(cart, cartModel, "uses");
-        canvas.dependency(customer, conversation, "uses");
         canvas.dependency(customer, productCatalogModel, "uses");
         canvas.dependency(productCatalog, media, "uses");
         canvas.dependency(productCatalog, productCatalogModel, "uses");
-        canvas.dependency(shop, trainingController, "delegates");
-        canvas.dependency(shop, progress, "uses");
         canvas.dependency(seller, conversation, "uses");
-        canvas.dependency(seller, discussionMessage, "uses");
         canvas.dependency(seller, dailyTarget, "uses");
         canvas.dependency(seller, notifier, "uses");
-        canvas.dependency(seller, progress, "uses");
         canvas.dependency(chat, conversation, "uses");
-        canvas.dependency(chat, message, "uses");
         canvas.dependency(chat, messageSent, "broadcasts");
-        canvas.dependency(chat, notifier, "uses");
         canvas.dependency(discussion, discussionRoom, "uses");
-        canvas.dependency(discussion, roomMember, "uses");
-        canvas.dependency(discussion, discussionMessage, "uses");
         canvas.dependency(discussion, discussionMessageSent, "broadcasts");
-        canvas.dependency(discussion, notifier, "uses");
-        canvas.dependency(lecturer, conversation, "uses");
-        canvas.dependency(lecturer, notifier, "uses");
-        canvas.dependency(lecturer, progress, "uses");
         canvas.dependency(lecturer, trainingModel, "uses");
         canvas.dependency(sellerTarget, dailyTarget, "uses");
-        canvas.dependency(trainingController, notifier, "uses");
         canvas.dependency(trainingController, progress, "uses");
         canvas.dependency(trainingController, trainingModel, "uses");
-        canvas.dependency(transaction, notifier, "uses");
         canvas.dependency(transaction, transactionModel, "uses");
         canvas.dependency(certifiedMiddleware, progress, "uses");
         canvas.dependency(notifier, user, "notifies");
@@ -383,7 +345,6 @@ public class ClassDiagramPlugin implements VPPlugin, VPPluginCommandLineSupport 
         canvas.association(shopModel, productCatalogModel, "menampilkan", "1", "0..*");
         canvas.association(productCatalogModel, productSupply, "stok", "1", "0..*");
         canvas.association(buyer, cartModel, "keranjang", "1", "0..*");
-        canvas.association(productCatalogModel, cartModel, "ditambahkan", "1", "0..*");
         canvas.association(buyer, transactionModel, "membeli", "1", "0..*");
         canvas.association(sellerModel, transactionModel, "menerima", "1", "0..*");
         canvas.association(productCatalogModel, transactionModel, "tercatat", "1", "0..*");
@@ -391,17 +352,9 @@ public class ClassDiagramPlugin implements VPPlugin, VPPluginCommandLineSupport 
         canvas.association(lecturerModel, trainingModel, "mengelola", "1", "0..*");
         canvas.association(trainingModel, register, "peserta", "1", "0..*");
         canvas.association(sellerModel, register, "mendaftar", "1", "0..*");
-        canvas.association(user, conversation, "chat", "1", "0..*");
         canvas.association(conversation, message, "berisi", "1", "0..*");
-        canvas.association(user, message, "mengirim", "1", "0..*");
-        canvas.association(user, discussionRoom, "membuat", "1", "0..*");
         canvas.association(discussionRoom, roomMember, "anggota", "1", "0..*");
-        canvas.association(user, roomMember, "bergabung", "1", "0..*");
         canvas.association(discussionRoom, discussionMessage, "berisi", "1", "0..*");
-        canvas.association(user, discussionMessage, "mengirim", "1", "0..*");
-
-        canvas.dependency(appLayout, baseController, "presentation");
-        canvas.dependency(guestLayout, baseController, "presentation");
     }
 
     private static void createAuthClassDiagram(IPackage modelRoot) {
@@ -953,6 +906,31 @@ public class ClassDiagramPlugin implements VPPlugin, VPPluginCommandLineSupport 
             return model;
         }
 
+        private void groupFrame(
+            String title,
+            int x,
+            int y,
+            int width,
+            int height,
+            Color background
+        ) {
+            IPackage group = factory.createPackage();
+            group.setName(title);
+            modelPackage.addChild(group);
+
+            IDiagramElement raw = diagramManager.createDiagramElement(diagram, group);
+            if (!(raw instanceof IShapeUIModel)) {
+                throw new IllegalStateException(
+                    "Visual Paradigm did not create a group frame for " + title
+                );
+            }
+            IShapeUIModel shape = (IShapeUIModel) raw;
+            shape.setBounds(x, y, width, height);
+            shape.setBackground(background);
+            shape.setForeground(Color.DARK_GRAY);
+            shape.setRequestResetCaption(true);
+        }
+
         private IShapeUIModel createShape(
             IClass model,
             String name,
@@ -1030,7 +1008,11 @@ public class ClassDiagramPlugin implements VPPlugin, VPPluginCommandLineSupport 
                 IConnectorUIModel connector = (IConnectorUIModel) raw;
                 connector.setConnectorStyle(IConnectorUIModel.CS_OBLIQUE);
                 connector.setConnectorLineJumps(IConnectorUIModel.CLJ_ARC);
-                connector.setShowConnectorName(IDiagramUIModel.SHOW_CONNECTOR_NAME_YES);
+                connector.setShowConnectorName(
+                    relationship instanceof IDependency
+                        ? IDiagramUIModel.SHOW_CONNECTOR_NAME_NO
+                        : IDiagramUIModel.SHOW_CONNECTOR_NAME_YES
+                );
                 connector.setConnectorLabelOrientation(IConnectorUIModel.CLO_HORIZONTAL_ONLY);
                 connector.setRequestResetCaption(true);
             }
