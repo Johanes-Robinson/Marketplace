@@ -37,18 +37,15 @@ dapat diedit langsung.
 
 [`Binusian-Market-Class-Diagram.vpp`](Binusian-Market-Class-Diagram.vpp)
 
-Project class diagram aplikasi berisi lima canvas yang dipisahkan per modul
-agar relasi lebih mudah dibaca:
+Project class diagram aplikasi berisi satu canvas yang mewakili seluruh sistem:
 
-1. **Application Architecture** — peta dependency seluruh lapisan aplikasi.
-2. **Authentication and Profile** — autentikasi, profil, request, middleware,
-   notification, dan model akun.
-3. **Marketplace and Seller** — katalog, keranjang, transaksi, toko, produk,
-   pembayaran, dan target seller.
-4. **Training and Communication** — pelatihan, sertifikasi, chat, diskusi,
-   support class, dan event.
-5. **Domain Model** — 18 kelas Eloquent dengan atribut lengkap, penanda
-   `PK`/`FK`, relasi, dan multiplicity.
+- Base controller dan seluruh controller autentikasi, pembeli, seller,
+  pelatihan, chat, diskusi, serta transaksi.
+- Form request, middleware, support/service, event, notification, provider,
+  dan view component.
+- Seluruh model domain beserta relasi antarmodel dan multiplicity.
+- Method utama pada controller dan komponen aplikasi.
+- Dependency, inheritance, stereotype, dan pembeda warna per lapisan.
 
 18 kelas domain tersebut adalah:
 

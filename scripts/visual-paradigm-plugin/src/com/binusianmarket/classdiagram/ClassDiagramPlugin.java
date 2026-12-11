@@ -78,10 +78,6 @@ public class ClassDiagramPlugin implements VPPlugin, VPPluginCommandLineSupport 
         modelRoot.setName("Binusian Market - Application Class Diagrams");
 
         createApplicationArchitectureDiagram(modelRoot);
-        createAuthClassDiagram(modelRoot);
-        createMarketplaceClassDiagram(modelRoot);
-        createTrainingCommunicationClassDiagram(modelRoot);
-        createDomainDiagram(modelRoot);
 
         File parent = outputFile.getParentFile();
         if (parent != null && !parent.isDirectory() && !parent.mkdirs()) {
@@ -99,7 +95,7 @@ public class ClassDiagramPlugin implements VPPlugin, VPPluginCommandLineSupport 
         DiagramManager diagramManager = ApplicationManager.instance().getDiagramManager();
         IDiagramUIModel diagram =
             diagramManager.createDiagram(DiagramManager.DIAGRAM_TYPE_CLASS_DIAGRAM);
-        diagram.setName("Class Diagram - Application Architecture");
+        diagram.setName("Class Diagram - Binusian Market");
         diagram.setGridVisible(false);
         modelRoot.addSubDiagram(diagram);
 
@@ -276,6 +272,14 @@ public class ClassDiagramPlugin implements VPPlugin, VPPluginCommandLineSupport 
             "AppServiceProvider", 1_720, 840, eventColor, "Provider",
             "register()", "boot()"
         );
+        IClass appLayout = canvas.methodClass(
+            "AppLayout", 1_440, 970, controllerColor, "View Component",
+            "render()"
+        );
+        IClass guestLayout = canvas.methodClass(
+            "GuestLayout", 1_720, 970, controllerColor, "View Component",
+            "render()"
+        );
 
         IClass user = canvas.compactClass("User", 40, 1_100, modelColor, "Model");
         IClass buyer = canvas.compactClass("Buyer", 300, 1_100, modelColor, "Model");
@@ -371,6 +375,33 @@ public class ClassDiagramPlugin implements VPPlugin, VPPluginCommandLineSupport 
         canvas.dependency(discussionMessageSent, discussionMessage, "broadcasts");
         canvas.dependency(user, resetNotification, "sends");
         canvas.dependency(user, verifyNotification, "sends");
+
+        canvas.association(user, buyer, "profil", "1", "0..1");
+        canvas.association(user, sellerModel, "profil", "1", "0..1");
+        canvas.association(user, lecturerModel, "profil", "1", "0..1");
+        canvas.association(sellerModel, shopModel, "memiliki", "1", "0..*");
+        canvas.association(shopModel, productCatalogModel, "menampilkan", "1", "0..*");
+        canvas.association(productCatalogModel, productSupply, "stok", "1", "0..*");
+        canvas.association(buyer, cartModel, "keranjang", "1", "0..*");
+        canvas.association(productCatalogModel, cartModel, "ditambahkan", "1", "0..*");
+        canvas.association(buyer, transactionModel, "membeli", "1", "0..*");
+        canvas.association(sellerModel, transactionModel, "menerima", "1", "0..*");
+        canvas.association(productCatalogModel, transactionModel, "tercatat", "1", "0..*");
+        canvas.association(sellerModel, dailyTarget, "target", "1", "0..1");
+        canvas.association(lecturerModel, trainingModel, "mengelola", "1", "0..*");
+        canvas.association(trainingModel, register, "peserta", "1", "0..*");
+        canvas.association(sellerModel, register, "mendaftar", "1", "0..*");
+        canvas.association(user, conversation, "chat", "1", "0..*");
+        canvas.association(conversation, message, "berisi", "1", "0..*");
+        canvas.association(user, message, "mengirim", "1", "0..*");
+        canvas.association(user, discussionRoom, "membuat", "1", "0..*");
+        canvas.association(discussionRoom, roomMember, "anggota", "1", "0..*");
+        canvas.association(user, roomMember, "bergabung", "1", "0..*");
+        canvas.association(discussionRoom, discussionMessage, "berisi", "1", "0..*");
+        canvas.association(user, discussionMessage, "mengirim", "1", "0..*");
+
+        canvas.dependency(appLayout, baseController, "presentation");
+        canvas.dependency(guestLayout, baseController, "presentation");
     }
 
     private static void createAuthClassDiagram(IPackage modelRoot) {
