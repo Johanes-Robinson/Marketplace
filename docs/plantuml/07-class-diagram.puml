@@ -1,0 +1,433 @@
+@startuml
+' Application class diagram for Binusian Market.
+title Binusian Market - Class Diagram
+
+hide empty members
+hide circle
+skinparam shadowing false
+skinparam defaultFontName "Arial"
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam nodesep 28
+skinparam ranksep 48
+skinparam packageStyle rectangle
+
+skinparam class {
+  BackgroundColor #FAFCFE
+  BorderColor #4A6FA5
+  ArrowColor #65758B
+  FontSize 12
+  AttributeFontSize 10
+  StereotypeFontSize 9
+}
+
+skinparam package {
+  BackgroundColor #F2F7FC
+  BorderColor #7A9CC6
+  FontSize 14
+}
+
+package "Controllers" as Controllers #EEF6FF {
+  abstract class "Controller" as BaseController
+
+  package "Authentication & Profile" {
+    class "AuthenticatedSessionController" as AuthSession {
+      + create()
+      + store()
+      + destroy()
+    }
+    class "ConfirmablePasswordController" as ConfirmPassword {
+      + show()
+      + store()
+    }
+    class "EmailVerificationPromptController" as VerifyPrompt {
+      + __invoke()
+    }
+    class "EmailVerificationNotificationController" as VerifyNotificationController {
+      + store()
+    }
+    class "LoginController" as LegacyLogin {
+      + showLoginForm()
+      + login()
+      + authenticated()
+    }
+    class "NewPasswordController" as NewPasswordController {
+      + create()
+      + store()
+    }
+    class "PasswordController" as PasswordController {
+      + update()
+    }
+    class "PasswordResetLinkController" as PasswordResetLink {
+      + create()
+      + store()
+    }
+    class "RegisteredUserController" as RegisteredUser {
+      + create()
+      + store()
+    }
+    class "VerifyEmailController" as VerifyEmailController {
+      + __invoke()
+    }
+    class "ProfileController" as AppProfileController {
+      + edit()
+      + update()
+      + destroy()
+    }
+    class "Object\\ProfileController" as ObjectProfileController {
+      + edit()
+      + update()
+      + destroy()
+    }
+    class "HomeController" as HomeController {
+      + index()
+    }
+    class "Page\\Customer_DashboardController" as CustomerPageController
+  }
+
+  package "Marketplace & Seller" {
+    class "CustomerController" as CustomerController {
+      + index()
+      + searchSuggestions()
+      + products()
+      + showProduct()
+      + markNotificationsAsRead()
+    }
+    class "CartController" as CartController {
+      + index()
+      + addToCart()
+      + update()
+      + remove()
+    }
+    class "Product_catalogController" as ProductController {
+      + store()
+      + update()
+    }
+    class "ShopController" as ShopController {
+      + index()
+      + store()
+      + edit()
+      + update()
+    }
+    class "SellerController" as SellerController {
+      + index()
+      + profile()
+      + editProfile()
+      + updateProfile()
+      + payments()
+    }
+    class "SellerTargetController" as SellerTargetController {
+      + index()
+      + update()
+    }
+    class "TransactionController" as TransactionController {
+      + checkout()
+      + process()
+      + payment()
+      + paymentStatus()
+      + finishPayment()
+      + reviewPayment()
+      + paymentProof()
+    }
+    class "MediaController" as MediaController {
+      + show()
+    }
+  }
+
+  package "Training & Communication" {
+    class "RegisterController" as RegisterController {
+      + store()
+    }
+    class "TrainingController" as TrainingController {
+      + index()
+      + show()
+      + register()
+      + learn()
+      + progress()
+    }
+    class "LecturerController" as LecturerController {
+      + index()
+      + profile()
+      + editProfile()
+      + updateProfile()
+      + storeTraining()
+      + markAttendance()
+      + closeTraining()
+      + updateTraining()
+      + downloadCertificate()
+    }
+    class "ChatController" as ChatController {
+      + index()
+      + start()
+      + show()
+      + store()
+      + fetch()
+    }
+    class "DiscussionController" as DiscussionController {
+      + index()
+      + store()
+      + show()
+      + storeMessage()
+      + fetch()
+      + leave()
+      + destroy()
+    }
+  }
+}
+
+package "HTTP & Application Support" as SupportLayer #FFF9EB {
+  class "LoginRequest" as LoginRequest <<Form Request>> {
+    + authorize()
+    + rules()
+    + authenticate()
+    + throttleKey()
+  }
+  class "ProfileUpdateRequest" as ProfileUpdateRequest <<Form Request>> {
+    + rules()
+  }
+  class "EnsureUserRole" as EnsureUserRole <<Middleware>> {
+    + handle()
+  }
+  class "EnsureSellerIsCertified" as EnsureSellerCertified <<Middleware>> {
+    + handle()
+  }
+  class "Media" as Media <<Support>>
+  class "Notifier" as Notifier <<Support>>
+  class "TrainingProgress" as TrainingProgress <<Support>>
+  class "MessageSent" as MessageSent <<Event>> {
+    + broadcastOn()
+    + broadcastAs()
+    + broadcastWith()
+  }
+  class "DiscussionMessageSent" as DiscussionMessageSent <<Event>> {
+    + broadcastOn()
+    + broadcastAs()
+    + broadcastWith()
+  }
+  class "ResetPasswordNotification" as ResetPasswordNotification <<Notification>> {
+    # buildMailMessage()
+  }
+  class "VerifyEmailNotification" as VerifyEmailNotification <<Notification>> {
+    # buildMailMessage()
+  }
+  class "AppServiceProvider" as AppServiceProvider <<Provider>> {
+    + register()
+    + boot()
+  }
+  class "AppLayout" as AppLayout <<View Component>> {
+    + render()
+  }
+  class "GuestLayout" as GuestLayout <<View Component>> {
+    + render()
+  }
+}
+
+package "Domain Model" as Domain #F4FFF5 {
+  package "Identity" {
+    class "User" as User <<Eloquent Model>> {
+      + custom_id : string <<PK>>
+      + name : string
+      + email : string
+      + role : string
+      + phoneNumber : string
+      + email_verified_at : datetime
+      + Faculty : string
+    }
+    class "Buyer" as Buyer <<Eloquent Model>> {
+      + BuyerID : string <<PK>>
+      + Username : string
+      + Email : string
+      + PhoneNumber : string
+      + Role : string
+    }
+    class "Seller" as Seller <<Eloquent Model>> {
+      + SellerID : string <<PK>>
+      + Username : string
+      + Email : string
+      + PhoneNumber : string
+      + Certified : boolean
+      + certificate_path : string
+    }
+    class "Lecturer" as Lecturer <<Eloquent Model>> {
+      + LecturerID : string <<PK>>
+      + Username : string
+      + Email : string
+      + Faculty : string
+    }
+    class "LectureMaster" as LectureMaster <<Eloquent Model>> {
+      + lecture_id : string <<PK>>
+      + username : string
+      + faculty : string
+    }
+  }
+
+  package "Marketplace" {
+    class "Shop" as Shop <<Eloquent Model>> {
+      + ShopID : string <<PK>>
+      + Shopname : string
+      + SellerID : string <<FK>>
+      + QRISPath : string
+    }
+    class "Product_Catalog" as ProductCatalog <<Eloquent Model>> {
+      + ProductID : string <<PK>>
+      + Productname : string
+      + ProductCategory : string
+      + ShopID : string <<FK>>
+    }
+    class "Product_Supply" as ProductSupply <<Eloquent Model>> {
+      + ProductID : string <<PK, FK>>
+      + ShopID : string <<PK, FK>>
+      + Quantity : integer
+      + Price : decimal
+    }
+    class "Cart" as Cart <<Eloquent Model>> {
+      + CartID : string <<PK>>
+      + ProductID : string <<FK>>
+      + BuyerID : string <<FK>>
+      + Quantity : integer
+    }
+    class "Transaction" as Transaction <<Eloquent Model>> {
+      + transactionID : string <<PK>>
+      + order_id : string
+      + product_id : string <<FK>>
+      + buyerID : string <<FK>>
+      + SellerID : string <<FK>>
+      + quantity : integer
+      + total_price : decimal
+      + status : string
+      + payment_proof_status : string
+    }
+    class "SellerDailyTarget" as SellerDailyTarget <<Eloquent Model>> {
+      + id : bigint <<PK>>
+      + seller_id : string <<FK>>
+      + type : string
+      + target_value : integer
+      + reminder_enabled : boolean
+    }
+  }
+
+  package "Training & Communication" {
+    class "Training" as Training <<Eloquent Model>> {
+      + TrainingID : string <<PK>>
+      + LecturerID : string <<FK>>
+      + Topic : string
+      + Schedule : datetime
+      + session_status : string
+    }
+    class "Register" as Register <<Eloquent Model>> {
+      + TrainingID : string <<PK, FK>>
+      + SellerID : string <<PK, FK>>
+      + attendance_status : string
+      + attended_at : datetime
+    }
+    class "Conversation" as Conversation <<Eloquent Model>> {
+      + id : bigint <<PK>>
+      + type : string
+      + participant_one : string <<FK>>
+      + participant_two : string <<FK>>
+      + order_id : string
+    }
+    class "Message" as Message <<Eloquent Model>> {
+      + id : bigint <<PK>>
+      + conversation_id : bigint <<FK>>
+      + sender_id : string <<FK>>
+      + body : text
+      + read_at : datetime
+    }
+    class "DiscussionRoom" as DiscussionRoom <<Eloquent Model>> {
+      + id : bigint <<PK>>
+      + title : string
+      + creator_id : string <<FK>>
+      + category : string
+    }
+    class "DiscussionRoomMember" as DiscussionRoomMember <<Eloquent Model>> {
+      + id : bigint <<PK>>
+      + room_id : bigint <<FK>>
+      + user_id : string <<FK>>
+    }
+    class "DiscussionMessage" as DiscussionMessage <<Eloquent Model>> {
+      + id : bigint <<PK>>
+      + room_id : bigint <<FK>>
+      + sender_id : string <<FK>>
+      + body : text
+    }
+  }
+}
+
+' Main application dependencies.
+RegisteredUser ..> User : creates
+RegisteredUser ..> Buyer : creates
+RegisteredUser ..> Seller : creates
+RegisteredUser ..> Lecturer : creates
+LegacyLogin ..> User
+AuthSession ..> LoginRequest
+AppProfileController ..> ProfileUpdateRequest
+ObjectProfileController ..> ProfileUpdateRequest
+User ..> ResetPasswordNotification : sends
+User ..> VerifyEmailNotification : sends
+EnsureSellerCertified ..> TrainingProgress
+
+CartController ..> Cart
+CustomerController ..> ProductCatalog
+ProductController ..> ProductCatalog
+ProductController ..> Media
+ShopController ..> Shop
+SellerController ..> SellerDailyTarget
+SellerController ..> Notifier
+SellerController ..> TrainingProgress
+TransactionController ..> Transaction
+TransactionController ..> Notifier
+
+RegisterController ..> Register
+TrainingController ..> Training
+TrainingController ..> TrainingProgress
+LecturerController ..> Training
+LecturerController ..> TrainingProgress
+LecturerController ..> Notifier
+
+ChatController ..> Conversation
+ChatController ..> MessageSent
+ChatController ..> Notifier
+DiscussionController ..> DiscussionRoom
+DiscussionController ..> DiscussionRoomMember
+DiscussionController ..> DiscussionMessage
+DiscussionController ..> DiscussionMessageSent
+DiscussionController ..> Notifier
+MessageSent ..> Message
+DiscussionMessageSent ..> DiscussionMessage
+Notifier ..> User
+
+' Model relationships.
+User "1" -- "0..1" Buyer : profile
+User "1" -- "0..1" Seller : profile
+User "1" -- "0..1" Lecturer : profile
+Seller "1" -- "0..*" Shop : owns
+Shop "1" -- "0..*" ProductCatalog : lists
+ProductCatalog "1" -- "0..*" ProductSupply : stock
+Buyer "1" -- "0..*" Cart : owns
+ProductCatalog "1" -- "0..*" Cart : added to
+Buyer "1" -- "0..*" Transaction : places
+Seller "1" -- "0..*" Transaction : receives
+ProductCatalog "1" -- "0..*" Transaction : recorded in
+Seller "1" -- "0..1" SellerDailyTarget : sets
+Lecturer "1" -- "0..*" Training : manages
+Training "1" -- "0..*" Register : has participants
+Seller "1" -- "0..*" Register : enrolls
+Conversation "1" -- "0..*" Message : contains
+User "1" -- "0..*" Message : sends
+User "1" -- "0..*" Conversation : participates
+User "1" -- "0..*" DiscussionRoom : creates
+DiscussionRoom "1" -- "0..*" DiscussionRoomMember : has members
+User "1" -- "0..*" DiscussionRoomMember : joins
+DiscussionRoom "1" -- "0..*" DiscussionMessage : contains
+User "1" -- "0..*" DiscussionMessage : sends
+
+legend right
+  Blue: presentation/controller
+  Yellow: HTTP and application support
+  Green: domain model
+  Solid line: entity association
+  Dashed line: class dependency
+endlegend
+
+@enduml

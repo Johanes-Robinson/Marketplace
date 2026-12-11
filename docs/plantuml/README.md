@@ -16,6 +16,7 @@ stereotype status implementasi, dan hanya memakai relasi `<<include>>` atau
 | `04-training-certification.puml` | Pelatihan, absensi, progres, dan sertifikasi |
 | `05-communication-discussion.puml` | Chat, ruang diskusi UMKM, dan notifikasi |
 | `06-target-requirements.puml` | Peta use case lengkap untuk empat aktor |
+| `07-class-diagram.puml` | Class diagram aplikasi dan domain model |
 
 ## Aktor
 
@@ -40,6 +41,22 @@ plantuml -tsvg docs/plantuml/00-overview.puml
 
 PlantUML juga dapat membuka folder `docs/plantuml` melalui ekstensi PlantUML
 di VS Code.
+
+## Class Diagram
+
+`07-class-diagram.puml` memuat satu class diagram untuk seluruh aplikasi:
+
+- Controller autentikasi, profil, marketplace, seller, pelatihan, dan
+  komunikasi.
+- Form request, middleware, support/service, event, notification, provider,
+  dan view component.
+- Seluruh model Eloquent beserta atribut utama, relasi, dan multiplicity.
+- Package yang memisahkan controller, lapisan pendukung, dan domain model.
+
+Output siap pakai:
+
+- [`07-class-diagram.svg`](07-class-diagram.svg)
+- [`07-class-diagram.png`](07-class-diagram.png)
 
 ## Ringkasan relasi
 
