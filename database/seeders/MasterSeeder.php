@@ -33,7 +33,7 @@ class MasterSeeder extends Seeder
                 ];
 
                 if (count($dataToInsert) >= 100) {
-                    DB::table('Lecture_Master')->upsert(
+                    DB::table('lecture_master')->upsert(
                         $dataToInsert,
                         ['lecture_id'],
                         ['username', 'faculty', 'updated_at']
@@ -43,7 +43,7 @@ class MasterSeeder extends Seeder
             }
 
             if (! empty($dataToInsert)) {
-                DB::table('Lecture_Master')->upsert(
+                DB::table('lecture_master')->upsert(
                     $dataToInsert,
                     ['lecture_id'],
                     ['username', 'faculty', 'updated_at']

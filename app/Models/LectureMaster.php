@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class LectureMaster extends Model
 {
-    protected $table = 'Lecture_Master';
+    protected $table = 'lecture_master';
     protected $primaryKey = 'lecture_id';
     public $incrementing = false;
     protected $keyType = 'string';
