@@ -52,7 +52,7 @@
             <div>
                 <label class="block text-sm font-bold text-gray-700 mb-2">Alamat Email</label>
                 <input type="email" name="email" id="register-email" value="{{ old('email') }}" required autocomplete="email"
-                    :placeholder="role === 'lecturer' ? 'Wajib domain @binus.ac.id' : 'Alamat email aktif Anda'"
+                    :placeholder="role === 'lecturer' ? 'Wajib @binus.ac.id atau @binus.edu' : 'Alamat email aktif Anda'"
                     aria-invalid="{{ $errors->has('email') ? 'true' : 'false' }}"
                     @if($errors->has('email')) aria-describedby="register-email-error" @endif
                     class="w-full px-4 py-3 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-[#005691] outline-none transition shadow-sm @error('email') border-red-500 @enderror">

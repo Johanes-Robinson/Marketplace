@@ -49,13 +49,16 @@ class RegisteredUserController extends Controller
             'role' => ['required', 'string', 'in:seller,customer,lecturer'],
             'phone' => ['required', 'string', 'regex:/^[0-9]{10,15}$/'],
         ];
+        $messages = [];
 
         if ($request->role == 'lecturer') {
+            $rules['email'][] = 'regex:/^[^@\s]+@binus\.(ac\.id|edu)$/';
             $rules['lecturer_id'] = ['required', 'string', 'regex:/^D\d{4}$/', 'unique:users,custom_id'];
             $rules['faculty'] = ['required', 'string'];
+            $messages['email.regex'] = 'Email dosen wajib menggunakan domain @binus.ac.id atau @binus.edu.';
         }
 
-        $validated = $request->validate($rules);
+        $validated = $request->validate($rules, $messages);
 
         try {
             $user = DB::transaction(function () use ($validated) {
