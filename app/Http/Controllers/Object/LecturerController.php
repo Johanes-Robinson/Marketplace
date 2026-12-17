@@ -298,7 +298,7 @@ class LecturerController extends Controller
                     Notifier::send(
                         (string) $sellerId,
                         'Selamat, Kamu Certified!',
-                        'Kamu sudah menghadiri 10 pelatihan yang telah ditutup dosen. Status Certified sekarang aktif.',
+                        'Kamu sudah terdaftar di 10 pelatihan. Status Certified sekarang aktif.',
                         route('seller.dashboard'),
                         'App\\Notifications\\SellerCertified'
                     );

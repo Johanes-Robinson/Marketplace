@@ -174,7 +174,7 @@ class SellerController extends Controller
         $seller = DB::table('sellers')->where('SellerID', $sellerId)->first();
 
         if (! $seller || ! TrainingProgress::syncCertification($sellerId)) {
-            return redirect()->route('seller.training.index')->with('error', 'Selesaikan sertifikasi dulu sebelum buka toko.');
+            return redirect()->route('seller.training.index')->with('error', 'Daftar ke 10 pelatihan dulu sebelum buka toko.');
         }
 
         return view('Seller_case.create_shop');

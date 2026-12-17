@@ -11,10 +11,7 @@ class TrainingProgress
     public static function completedModules(string $sellerId): int
     {
         return DB::table('registers')
-            ->join('trainings', 'registers.TrainingID', '=', 'trainings.TrainingID')
             ->where('registers.SellerID', $sellerId)
-            ->where('registers.attendance_status', 'present')
-            ->where('trainings.session_status', 'closed')
             ->distinct()
             ->count('registers.TrainingID');
     }
@@ -30,10 +27,7 @@ class TrainingProgress
         }
 
         return DB::table('registers')
-            ->join('trainings', 'registers.TrainingID', '=', 'trainings.TrainingID')
             ->whereIn('registers.SellerID', $sellerIds)
-            ->where('registers.attendance_status', 'present')
-            ->where('trainings.session_status', 'closed')
             ->select('registers.SellerID', DB::raw('COUNT(DISTINCT registers.TrainingID) as total'))
             ->groupBy('registers.SellerID')
             ->pluck('total', 'registers.SellerID')

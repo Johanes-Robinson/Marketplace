@@ -21,7 +21,7 @@ class EnsureSellerIsCertified
         if (! $isCertified) {
             return redirect()
                 ->route('seller.training.index')
-                ->with('error', 'Selesaikan pelatihan dan dapatkan status Certified sebelum membuka toko.');
+                ->with('error', 'Daftar ke 10 pelatihan dan dapatkan status Certified sebelum membuka toko.');
         }
 
         return $next($request);

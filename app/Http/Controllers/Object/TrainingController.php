@@ -45,8 +45,7 @@ class TrainingController extends Controller
                 'session_status' => $item->session_status,
                 'is_joined' => $registration !== null,
                 'attendance_status' => $registration?->attendance_status,
-                'counted' => $registration?->attendance_status === 'present'
-                    && $item->session_status === 'closed',
+                'counted' => $registration !== null,
             ];
         });
 
@@ -113,6 +112,8 @@ class TrainingController extends Controller
             'TrainingID' => $trainingId,
             'SellerID' => $sellerId,
         ]);
+
+        TrainingProgress::syncCertification($sellerId);
 
         Notifier::send(
             (string) $training->LecturerID,

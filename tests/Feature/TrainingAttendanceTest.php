@@ -76,12 +76,14 @@ class TrainingAttendanceTest extends TestCase
         ]);
     }
 
-    public function test_attendance_progress_only_counts_after_session_is_closed(): void
+    public function test_registration_immediately_counts_toward_progress(): void
     {
         $lecturer = $this->makeLecturer();
         $seller = $this->makeSeller('SL9951', 'seller9951@example.test');
         $this->makeTraining('TR9951', $lecturer);
         $this->register('TR9951', $seller);
+
+        $this->assertSame(1, TrainingProgress::completedModules($seller->custom_id));
 
         $this->actingAs($lecturer)
             ->get(route('lecturer.training.edit', 'TR9951'))
@@ -98,7 +100,7 @@ class TrainingAttendanceTest extends TestCase
             ])
             ->assertSessionHas('success');
 
-        $this->assertSame(0, TrainingProgress::completedModules($seller->custom_id));
+        $this->assertSame(1, TrainingProgress::completedModules($seller->custom_id));
 
         $this->actingAs($lecturer)
             ->from(route('lecturer.training.edit', 'TR9951'))
@@ -129,7 +131,7 @@ class TrainingAttendanceTest extends TestCase
             ->assertSessionHas('error');
     }
 
-    public function test_absent_participant_does_not_increase_progress(): void
+    public function test_progress_does_not_depend_on_attendance_status(): void
     {
         $lecturer = $this->makeLecturer('D9952');
         $presentSeller = $this->makeSeller('SL9952', 'seller9952@example.test');
@@ -149,7 +151,7 @@ class TrainingAttendanceTest extends TestCase
         $this->actingAs($lecturer)->post(route('lecturer.training.close', 'TR9952'));
 
         $this->assertSame(1, TrainingProgress::completedModules($presentSeller->custom_id));
-        $this->assertSame(0, TrainingProgress::completedModules($absentSeller->custom_id));
+        $this->assertSame(1, TrainingProgress::completedModules($absentSeller->custom_id));
     }
 
     public function test_session_cannot_close_while_any_participant_is_unmarked(): void

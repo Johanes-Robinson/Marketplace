@@ -169,7 +169,7 @@ class SellerOnboardingTest extends TestCase
         ]);
     }
 
-    public function test_seller_gets_shop_access_after_completing_ten_training_modules(): void
+    public function test_seller_gets_shop_access_after_registering_for_ten_training_modules(): void
     {
         $seller = $this->makeSeller(certified: false, id: 'SL9506');
 
@@ -203,53 +203,6 @@ class SellerOnboardingTest extends TestCase
         foreach (range(1, 10) as $number) {
             $this->actingAs($seller)->post(route('seller.training.join', 'TR96'.str_pad((string) $number, 2, '0', STR_PAD_LEFT)));
         }
-
-        // Mendaftar saja belum menambah progres.
-        $this->assertFalse((bool) DB::table('sellers')->where('SellerID', $seller->custom_id)->value('Certified'));
-
-        $this->actingAs($seller)
-            ->get(route('seller.shop.create'))
-            ->assertRedirect(route('seller.training.index'));
-
-        foreach (range(1, 9) as $number) {
-            $this->actingAs($lecturer)
-                ->post(route('lecturer.training.attendance', [
-                    'TR96'.str_pad((string) $number, 2, '0', STR_PAD_LEFT),
-                    $seller->custom_id,
-                ]), ['attendance_status' => 'present']);
-            $this->actingAs($lecturer)
-                ->post(route('lecturer.training.close', 'TR96'.str_pad((string) $number, 2, '0', STR_PAD_LEFT)));
-        }
-
-        $this->actingAs($lecturer)
-            ->post(route('lecturer.training.attendance', ['TR9610', $seller->custom_id]), [
-                'attendance_status' => 'absent',
-            ]);
-
-        $this->actingAs($lecturer)
-            ->post(route('lecturer.training.close', 'TR9610'));
-
-        // Satu peserta tidak hadir tidak dihitung sebagai modul selesai.
-        $this->assertFalse((bool) DB::table('sellers')->where('SellerID', $seller->custom_id)->value('Certified'));
-
-        DB::table('trainings')->insert([
-            'TrainingID' => 'TR9611',
-            'LecturerID' => $lecturer->custom_id,
-            'Topic' => 'Modul Pelatihan 11',
-            'Faculty' => 'Business',
-            'Locations' => 'Online',
-            'Schedule' => now()->addDays(11),
-            'Description' => 'Materi pelatihan UMKM.',
-            'session_status' => 'open',
-        ]);
-
-        $this->actingAs($seller)->post(route('seller.training.join', 'TR9611'));
-        $this->actingAs($lecturer)
-            ->post(route('lecturer.training.attendance', ['TR9611', $seller->custom_id]), [
-                'attendance_status' => 'present',
-            ]);
-        $this->actingAs($lecturer)
-            ->post(route('lecturer.training.close', 'TR9611'));
 
         $this->assertTrue((bool) DB::table('sellers')->where('SellerID', $seller->custom_id)->value('Certified'));
 

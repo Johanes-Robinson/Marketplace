@@ -15,7 +15,7 @@ class ShopController extends Controller
         $sellerId = Auth::user()->custom_id;
 
         if (! TrainingProgress::isComplete($sellerId)) {
-            return redirect()->route('seller.training.index')->with('error', 'Selesaikan sertifikasi dulu sebelum buka toko.');
+            return redirect()->route('seller.training.index')->with('error', 'Daftar ke 10 pelatihan dulu sebelum buka toko.');
         }
 
         if (DB::table('shops')->where('SellerID', $sellerId)->exists()) {

@@ -76,14 +76,9 @@
             {{-- Action Buttons --}}
             <div class="mt-12 flex flex-col md:flex-row gap-4">
                 @if($user_already_joined)
-                    <div class="flex-1 py-5 rounded-3xl font-bold text-center uppercase tracking-[0.2em] border {{ $registration->attendance_status === 'present' ? 'bg-green-50 text-green-600 border-green-100' : ($registration->attendance_status === 'absent' ? 'bg-red-50 text-red-600 border-red-100' : 'bg-orange-50 text-[#F68B1E] border-orange-100') }}">
-                        @if($registration->attendance_status === 'present')
-                            ✅ Hadir
-                        @elseif($registration->attendance_status === 'absent')
-                            ❌ Tidak Hadir
-                        @else
-                            ⏳ Menunggu Absensi Dosen
-                        @endif
+                    <div class="flex-1 py-5 rounded-3xl font-bold text-center uppercase tracking-[0.2em] border bg-green-50 text-green-600 border-green-100">
+                        ✓ Pelatihan Terdaftar
+                        <span class="mt-1 block text-[9px] font-medium normal-case tracking-normal opacity-70">Progres 10% sudah otomatis dihitung</span>
                     </div>
                 @elseif($training->session_status === 'closed')
                     <div class="flex-1 py-5 bg-gray-100 text-gray-400 rounded-3xl font-bold text-center uppercase tracking-[0.2em] border border-gray-200">

@@ -8,7 +8,7 @@
     <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
         <div>
             <h1 class="text-3xl font-black text-gray-800 tracking-tight">Wadah <span class="text-[#005691]">Pelatihan</span></h1>
-            <p class="text-gray-500 mt-2 font-medium italic">Selesaikan 10 modul dan hadiri sesi yang telah ditutup dosen untuk mendapatkan status Certified Seller.</p>
+            <p class="text-gray-500 mt-2 font-medium italic">Daftar ke 10 modul pelatihan untuk mendapatkan status Certified Seller dan membuka akses toko.</p>
         </div>
         
         <!-- Progress Tracker -->
@@ -99,24 +99,10 @@
                         </div>
 
                         @if($item['is_joined'])
-                            @if($item['attendance_status'] === 'present')
-                                <div class="w-full py-4 text-center rounded-2xl text-xs font-bold border {{ $item['counted'] ? 'bg-green-50 text-green-600 border-green-100' : 'bg-blue-50 text-[#005691] border-blue-100' }}">
-                                    <span class="block">✓ Hadir</span>
-                                    <span class="mt-1 block text-[9px] font-medium opacity-70">
-                                        {{ $item['counted'] ? 'Modul dihitung dalam progres' : 'Menunggu sesi ditutup dosen' }}
-                                    </span>
-                                </div>
-                            @elseif($item['attendance_status'] === 'absent')
-                                <div class="w-full py-4 bg-red-50 text-red-600 text-center rounded-2xl text-xs font-bold border border-red-100">
-                                    Tidak Hadir
-                                    <span class="mt-1 block text-[9px] font-medium opacity-70">Modul ini tidak menambah progres</span>
-                                </div>
-                            @else
-                                <div class="w-full py-4 bg-orange-50 text-[#F68B1E] text-center rounded-2xl text-xs font-bold border border-orange-100">
-                                    Terdaftar
-                                    <span class="mt-1 block text-[9px] font-medium opacity-70">Menunggu absensi dosen</span>
-                                </div>
-                            @endif
+                            <div class="w-full py-4 bg-green-50 text-green-600 text-center rounded-2xl text-xs font-bold border border-green-100">
+                                <span class="block">✓ Terdaftar</span>
+                                <span class="mt-1 block text-[9px] font-medium opacity-70">Modul sudah dihitung dalam progres</span>
+                            </div>
                         @elseif($item['session_status'] === 'closed')
                             <div class="w-full py-4 bg-gray-100 text-gray-400 text-center rounded-2xl text-xs font-bold border border-gray-200">
                                 Sesi Ditutup
