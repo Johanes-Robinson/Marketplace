@@ -248,7 +248,7 @@ class SellerOnboardingTest extends TestCase
         $this->actingAs($seller)
             ->get(route('seller.dashboard'))
             ->assertOk()
-            ->assertSee('pengujian SUS')
+            ->assertSee('Kamu bisa langsung membuka toko.')
             ->assertSee('Buka Toko Sekarang')
             ->assertDontSee('Fitur Terkunci');
 

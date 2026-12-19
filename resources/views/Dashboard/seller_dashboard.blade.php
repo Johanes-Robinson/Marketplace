@@ -266,7 +266,7 @@
                     <h2 class="text-xl font-bold text-gray-800 mb-2">Wadah Pelatihan</h2>
                     <p class="text-sm text-gray-500 mb-8 leading-relaxed">
                         @if($onboardingUnlocked)
-                            Akses buka toko sedang dibuka untuk pengujian SUS. Pelatihan tetap bisa diakses kapan saja.
+                            Kamu bisa langsung membuka toko. Pelatihan tetap bisa diakses kapan saja.
                         @elseif($isCertified)
                             Sertifikasi selesai. Kamu tetap bisa melihat materi kapan saja.
                         @else
@@ -297,7 +297,7 @@
                             <div class="w-16 h-16 bg-[#F68B1E]/10 rounded-full flex items-center justify-center mb-4 text-[#F68B1E] font-black">SHOP</div>
                             <h3 class="text-xl font-bold text-gray-800">Toko Belum Aktif</h3>
                             <p class="text-sm text-gray-500 mt-2 mb-6 max-w-sm italic">
-                                {{ $onboardingUnlocked ? 'Kamu bisa langsung membuka toko untuk pengujian SUS.' : 'Kamu sudah terdaftar di 10 pelatihan. Isi data toko untuk mulai berjualan.' }}
+                                {{ $onboardingUnlocked ? 'Kamu bisa langsung membuka toko.' : 'Kamu sudah terdaftar di 10 pelatihan. Isi data toko untuk mulai berjualan.' }}
                             </p>
                             <a href="{{ route('seller.shop.create') }}" class="px-10 py-4 bg-[#F68B1E] text-white font-black rounded-2xl hover:scale-105 transition shadow-xl shadow-orange-200 uppercase tracking-widest text-sm">
                                 Buka Toko Sekarang
