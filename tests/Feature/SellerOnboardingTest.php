@@ -82,6 +82,8 @@ class SellerOnboardingTest extends TestCase
 
     public function test_seller_must_complete_training_before_opening_shop(): void
     {
+        config(['marketplace.unlock_seller_onboarding' => false]);
+
         $seller = $this->makeSeller(certified: false);
 
         $this->actingAs($seller)
@@ -102,6 +104,8 @@ class SellerOnboardingTest extends TestCase
 
     public function test_uncertified_seller_cannot_bypass_onboarding_via_product_routes(): void
     {
+        config(['marketplace.unlock_seller_onboarding' => false]);
+
         $seller = $this->makeSeller(certified: false, id: 'SL9502');
 
         $this->actingAs($seller)
@@ -171,6 +175,8 @@ class SellerOnboardingTest extends TestCase
 
     public function test_seller_gets_shop_access_after_registering_for_ten_training_modules(): void
     {
+        config(['marketplace.unlock_seller_onboarding' => false]);
+
         $seller = $this->makeSeller(certified: false, id: 'SL9506');
 
         $lecturer = User::factory()->create([
@@ -213,6 +219,8 @@ class SellerOnboardingTest extends TestCase
 
     public function test_dashboard_locks_shop_until_certification_then_invites_seller_to_open_it(): void
     {
+        config(['marketplace.unlock_seller_onboarding' => false]);
+
         $uncertifiedSeller = $this->makeSeller(certified: false, id: 'SL9504');
 
         $this->actingAs($uncertifiedSeller)
@@ -228,6 +236,40 @@ class SellerOnboardingTest extends TestCase
             ->assertOk()
             ->assertSee('Toko Belum Aktif')
             ->assertSee('Buka Toko Sekarang');
+    }
+
+    public function test_sus_mode_unlocks_shop_for_a_brand_new_seller(): void
+    {
+        Storage::fake('public');
+        config(['marketplace.unlock_seller_onboarding' => true]);
+
+        $seller = $this->makeSeller(certified: false, id: 'SL9599');
+
+        $this->actingAs($seller)
+            ->get(route('seller.dashboard'))
+            ->assertOk()
+            ->assertSee('pengujian SUS')
+            ->assertSee('Buka Toko Sekarang')
+            ->assertDontSee('Fitur Terkunci');
+
+        $this->actingAs($seller)
+            ->get(route('seller.shop.create'))
+            ->assertOk()
+            ->assertSee('Daftarkan');
+
+        $this->actingAs($seller)
+            ->post(route('seller.shop.store'), [
+                'shop_name' => 'Toko Langsung SUS',
+                'shop_description' => 'Toko untuk pengujian SUS.',
+                'qris' => $this->qrisImage(),
+            ])
+            ->assertRedirect(route('seller.dashboard'))
+            ->assertSessionHas('success');
+
+        $this->assertDatabaseHas('shops', [
+            'SellerID' => $seller->custom_id,
+            'Shopname' => 'Toko Langsung SUS',
+        ]);
     }
 
     private function qrisImage(): UploadedFile

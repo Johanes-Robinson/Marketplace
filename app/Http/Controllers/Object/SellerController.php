@@ -19,7 +19,9 @@ class SellerController extends Controller
         $sellerId = Auth::user()->custom_id;
         $seller = DB::table('sellers')->where('SellerID', $sellerId)->first();
         $shop = DB::table('shops')->where('SellerID', $sellerId)->first();
-        $isCertified = TrainingProgress::syncCertification($sellerId);
+        $trainingComplete = TrainingProgress::syncCertification($sellerId);
+        $onboardingUnlocked = (bool) config('marketplace.unlock_seller_onboarding');
+        $isCertified = $trainingComplete || $onboardingUnlocked;
 
         $productCount = $shop
             ? DB::table('product_supplies')->where('ShopID', $shop->ShopID)->count()
@@ -52,6 +54,7 @@ class SellerController extends Controller
             'user' => Auth::user(),
             'seller' => $seller,
             'isCertified' => $isCertified,
+            'onboardingUnlocked' => $onboardingUnlocked,
             'hasShop' => (bool) $shop,
             'shop' => $shop,
             'productCount' => $productCount,
@@ -173,7 +176,7 @@ class SellerController extends Controller
         $sellerId = Auth::user()->custom_id;
         $seller = DB::table('sellers')->where('SellerID', $sellerId)->first();
 
-        if (! $seller || ! TrainingProgress::syncCertification($sellerId)) {
+        if (! $seller || (! config('marketplace.unlock_seller_onboarding') && ! TrainingProgress::syncCertification($sellerId))) {
             return redirect()->route('seller.training.index')->with('error', 'Daftar ke 10 pelatihan dulu sebelum buka toko.');
         }
 

@@ -140,6 +140,8 @@ class CertificationProgressTest extends TestCase
 
     public function test_stale_certified_status_cannot_bypass_one_hundred_percent_rule(): void
     {
+        config(['marketplace.unlock_seller_onboarding' => false]);
+
         $seller = $this->makeSeller(certified: true);
 
         $this->actingAs($seller)

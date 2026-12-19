@@ -14,6 +14,10 @@ class EnsureSellerIsCertified
      */
     public function handle(Request $request, Closure $next): Response
     {
+        if (config('marketplace.unlock_seller_onboarding')) {
+            return $next($request);
+        }
+
         $sellerId = $request->user()?->custom_id;
 
         $isCertified = $sellerId && TrainingProgress::isComplete($sellerId);
